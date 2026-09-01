@@ -1,0 +1,1414 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.9.37">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>2&nbsp; Primer P01 - Running Python Experiments – Mathematical Computing and Reproducible Experiments</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="../../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../../">
+<link href="../../source/units/p02-kontrol-koleksi-fungsi-modul-berkas.html" rel="next">
+<link href="../../index.html" rel="prev">
+<script src="../../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../../site_libs/quarto-html/popper.min.js"></script>
+<script src="../../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-7f8f88aac4f3542376d5c11b86a4c14d.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../../site_libs/bootstrap/bootstrap-fd460e4b8aec9c2402a9e5dfeb0c5f8c.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+
+
+<link rel="stylesheet" href="../../styles.css">
+</head>
+
+<body class="nav-sidebar floating quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../source/units/p01-menjalankan-eksperimen-python.html"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Primer P01 - Running Python Experiments</span></a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="../../">Mathematical Computing and Reproducible Experiments</a> 
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Introduction</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../source/units/p01-menjalankan-eksperimen-python.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Primer P01 - Running Python Experiments</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../source/units/p02-kontrol-koleksi-fungsi-modul-berkas.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Control Flow, Collections, Functions, Modules, and Files</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../source/units/01-komputasi-bukti.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Computation, Representation, and Proof</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../source/units/02-objek-fungsi.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Objects, Values, and Functions</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../source/units/03-array-vektorisasi.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Arrays, Shapes, and Vectorization</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../source/units/04-visualisasi-integritas.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Visualization with Integrity</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../source/units/05-eksak-simbolik-sage.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Exact and Symbolic Computation</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../source/units/06-titik-mengambang-stabilitas.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Floating-Point Numbers, Error, and Stability</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../source/units/07-rancangan-eksperimen.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Designing Experiments That Can Be Checked</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../source/units/08-pengujian-validasi.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Testing and Validating Computations</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../source/units/09-data-konfigurasi-provenans.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Data, Configuration, and Provenance</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../source/units/10-otomasi-pipa.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Automation and Reproducible Workflows</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../source/units/11-eksperimen-numerik.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Numerical Experiments and Their Prerequisites</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../source/units/12-proyek-akhir.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">A Verifiable Capstone Project</span></span></a>
+  </div>
+</li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul>
+  <li><a href="#sec-o002-p01-objectives" id="toc-sec-o002-p01-objectives" class="nav-link active" data-scroll-target="#sec-o002-p01-objectives"><span class="header-section-number">2.1</span> Learning objectives</a></li>
+  <li><a href="#sec-o002-p01-runtime-terminal" id="toc-sec-o002-p01-runtime-terminal" class="nav-link" data-scroll-target="#sec-o002-p01-runtime-terminal"><span class="header-section-number">2.2</span> The local runtime and terminal</a></li>
+  <li><a href="#sec-o002-p01-expressions-names" id="toc-sec-o002-p01-expressions-names" class="nav-link" data-scroll-target="#sec-o002-p01-expressions-names"><span class="header-section-number">2.3</span> Expressions, names, and assignment</a></li>
+  <li><a href="#sec-o002-p01-scalars" id="toc-sec-o002-p01-scalars" class="nav-link" data-scroll-target="#sec-o002-p01-scalars"><span class="header-section-number">2.4</span> Your first five kinds of scalar values</a></li>
+  <li><a href="#sec-o002-p01-calls-imports-help" id="toc-sec-o002-p01-calls-imports-help" class="nav-link" data-scroll-target="#sec-o002-p01-calls-imports-help"><span class="header-section-number">2.5</span> Function calls, imports, and help</a></li>
+  <li><a href="#sec-o002-p01-cells" id="toc-sec-o002-p01-cells" class="nav-link" data-scroll-target="#sec-o002-p01-cells"><span class="header-section-number">2.6</span> Jupyter cells and Quarto blocks</a></li>
+  <li><a href="#sec-o002-p01-computation-display" id="toc-sec-o002-p01-computation-display" class="nav-link" data-scroll-target="#sec-o002-p01-computation-display"><span class="header-section-number">2.7</span> Computation is not display</a></li>
+  <li><a href="#sec-o002-p01-tracebacks" id="toc-sec-o002-p01-tracebacks" class="nav-link" data-scroll-target="#sec-o002-p01-tracebacks"><span class="header-section-number">2.8</span> Reading a traceback</a></li>
+  <li><a href="#sec-o002-p01-script" id="toc-sec-o002-p01-script" class="nav-link" data-scroll-target="#sec-o002-p01-script"><span class="header-section-number">2.9</span> Your first script and local record</a></li>
+  <li><a href="#sec-o002-p01-hidden-state" id="toc-sec-o002-p01-hidden-state" class="nav-link" data-scroll-target="#sec-o002-p01-hidden-state"><span class="header-section-number">2.10</span> Hidden state and restart-and-run-all</a></li>
+  <li><a href="#sec-o002-p01-exercises" id="toc-sec-o002-p01-exercises" class="nav-link" data-scroll-target="#sec-o002-p01-exercises"><span class="header-section-number">2.11</span> Exercises</a>
+  <ul class="collapse">
+  <li><a href="#ex-o002-p01-01" id="toc-ex-o002-p01-01" class="nav-link" data-scroll-target="#ex-o002-p01-01"><span class="header-section-number">2.11.1</span> Exercise 1 - values, types, and operators</a></li>
+  <li><a href="#ex-o002-p01-02" id="toc-ex-o002-p01-02" class="nav-link" data-scroll-target="#ex-o002-p01-02"><span class="header-section-number">2.11.2</span> Exercise 2 - imports, calls, and help</a></li>
+  <li><a href="#ex-o002-p01-03" id="toc-ex-o002-p01-03" class="nav-link" data-scroll-target="#ex-o002-p01-03"><span class="header-section-number">2.11.3</span> Exercise 3 - reading and fixing a traceback</a></li>
+  <li><a href="#ex-o002-p01-04" id="toc-ex-o002-p01-04" class="nav-link" data-scroll-target="#ex-o002-p01-04"><span class="header-section-number">2.11.4</span> Exercise 4 - computation, display, and scripts</a></li>
+  <li><a href="#ex-o002-p01-05" id="toc-ex-o002-p01-05" class="nav-link" data-scroll-target="#ex-o002-p01-05"><span class="header-section-number">2.11.5</span> Exercise 5 - clean kernels and hidden state</a></li>
+  </ul></li>
+  <li><a href="#sec-o002-p01-summary" id="toc-sec-o002-p01-summary" class="nav-link" data-scroll-target="#sec-o002-p01-summary"><span class="header-section-number">2.12</span> Summary</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Primer P01 - Running Python Experiments</span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<div id="sec-o002-p01">
+
+</div>
+<section id="sec-o002-p01-objectives" class="level2" data-number="2.1">
+<h2 data-number="2.1" class="anchored" data-anchor-id="sec-o002-p01-objectives"><span class="header-section-number">2.1</span> Learning objectives</h2>
+<p>After completing this compulsory primer, you will be able to:</p>
+<ul>
+<li>check that the Python interpreter in use belongs to the intended local environment and run commands from a terminal;</li>
+<li>write expressions, bind values to names, and recognize <code>int</code>, <code>float</code>, <code>str</code>, <code>bool</code>, and <code>None</code>;</li>
+<li>use operators, call functions, import modules, and find help;</li>
+<li>distinguish Jupyter cells, Quarto code blocks, and Python scripts;</li>
+<li>read the important parts of a traceback without guessing;</li>
+<li>distinguish a computed value from the text or display presented to the reader; and</li>
+<li>uncover hidden notebook state by restarting the kernel and running all cells from the beginning.</li>
+</ul>
+<p>This primer assumes no previous programming experience. You need only basic arithmetic. All accompanying code for this primer is original, runs locally with the Python standard library, and is located in <code>source/code/primer01_execution.py</code>.</p>
+</section>
+<section id="sec-o002-p01-runtime-terminal" class="level2" data-number="2.2">
+<h2 data-number="2.2" class="anchored" data-anchor-id="sec-o002-p01-runtime-terminal"><span class="header-section-number">2.2</span> The local runtime and terminal</h2>
+<p>The <strong>runtime</strong> is the program that actually executes the code. In this unit, that runtime is a local Python interpreter. A terminal is a text window in which we ask the system to run programs. Jupyter and Quarto use the same runtime when both are configured to use the same environment.</p>
+<p>From the project root, check the runtime with the following commands. Type the commands themselves, not any prompt symbol displayed to their left.</p>
+<pre class="text"><code>python --version
+python -c "print(2 + 3)"</code></pre>
+<p>The first command should report Python 3. The second asks Python to calculate <code>2 + 3</code> and then write <code>5</code> to the terminal. If <code>python</code> is not found, do not install packages at random. First follow the <a href="../../index.html#sec-o002-setup">local setup guide</a>, activate the course environment, and check the active version again.</p>
+<p>Three preliminary questions prevent many irreproducible results:</p>
+<ol type="1">
+<li>What command was run?</li>
+<li>From which working directory was it run?</li>
+<li>Which runtime and environment received the command?</li>
+</ol>
+<p>A relative path such as <code>source/code/primer01_execution.py</code> is interpreted relative to the working directory. For this reason, the examples in this book are run from the project root.</p>
+</section>
+<section id="sec-o002-p01-expressions-names" class="level2" data-number="2.3">
+<h2 data-number="2.3" class="anchored" data-anchor-id="sec-o002-p01-expressions-names"><span class="header-section-number">2.3</span> Expressions, names, and assignment</h2>
+<p>An expression asks Python to produce a value. The number <code>4</code>, the expression <code>2 + 3</code>, and the call <code>len("data")</code> each produce a value. The <code>=</code> operator performs <strong>assignment</strong>: Python evaluates the right-hand side and then binds the result to the name on the left-hand side.</p>
+<div id="cell-lst-o002-p01-assignment" class="cell" data-execution_count="1">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>length <span class="op">=</span> <span class="dv">8</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>width <span class="op">=</span> <span class="dv">5</span></span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>area <span class="op">=</span> length <span class="op">*</span> width</span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>area</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div id="lst-o002-p01-assignment" class="cell-output cell-output-display listing quarto-float quarto-figure quarto-figure-left anchored" data-execution_count="1">
+<figure class="quarto-float quarto-float-lst figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-lst quarto-uncaptioned" id="lst-o002-p01-assignment-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Listing&nbsp;2.1
+</figcaption>
+<div aria-describedby="lst-o002-p01-assignment-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<pre><code>40</code></pre>
+</div>
+</figure>
+</div>
+</div>
+<p>The name <code>area</code> is not a permanent box. A later assignment can bind the same name to a new value. To check whether values are equal, use <code>==</code>, not <code>=</code>.</p>
+<div id="cell-lst-o002-p01-equality" class="cell" data-execution_count="2">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>area <span class="op">==</span> <span class="dv">40</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div id="lst-o002-p01-equality" class="cell-output cell-output-display listing quarto-float quarto-figure quarto-figure-left anchored" data-execution_count="2">
+<figure class="quarto-float quarto-float-lst figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-lst quarto-uncaptioned" id="lst-o002-p01-equality-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Listing&nbsp;2.2
+</figcaption>
+<div aria-describedby="lst-o002-p01-equality-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<pre><code>True</code></pre>
+</div>
+</figure>
+</div>
+</div>
+<p>Choose meaningful names, such as <code>sample_count</code>, rather than vague names such as <code>x1</code>, unless that short symbol is itself part of the mathematical model.</p>
+</section>
+<section id="sec-o002-p01-scalars" class="level2" data-number="2.4">
+<h2 data-number="2.4" class="anchored" data-anchor-id="sec-o002-p01-scalars"><span class="header-section-number">2.4</span> Your first five kinds of scalar values</h2>
+<p>Common scalar values you will encounter first are:</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Type</th>
+<th>Example</th>
+<th>Initial meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>int</code></td>
+<td><code>8</code></td>
+<td>an integer</td>
+</tr>
+<tr class="even">
+<td><code>float</code></td>
+<td><code>0.01</code></td>
+<td>an approximation to a real number</td>
+</tr>
+<tr class="odd">
+<td><code>str</code></td>
+<td><code>"test A"</code></td>
+<td>text</td>
+</tr>
+<tr class="even">
+<td><code>bool</code></td>
+<td><code>True</code></td>
+<td>a truth value: true or false</td>
+</tr>
+<tr class="odd">
+<td><code>NoneType</code></td>
+<td><code>None</code></td>
+<td>no value yet, or no result</td>
+</tr>
+</tbody>
+</table>
+<div id="cell-lst-o002-p01-scalars" class="cell" data-execution_count="3">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>count <span class="op">=</span> <span class="dv">8</span></span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>tolerance <span class="op">=</span> <span class="fl">0.01</span></span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>label <span class="op">=</span> <span class="st">"test A"</span></span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a>passed <span class="op">=</span> count <span class="op">&gt;</span> <span class="dv">5</span></span>
+<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a>note <span class="op">=</span> <span class="va">None</span></span>
+<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a><span class="bu">type</span>(count).<span class="va">__name__</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div id="lst-o002-p01-scalars" class="cell-output cell-output-display listing quarto-float quarto-figure quarto-figure-left anchored" data-execution_count="3">
+<figure class="quarto-float quarto-float-lst figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-lst quarto-uncaptioned" id="lst-o002-p01-scalars-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Listing&nbsp;2.3
+</figcaption>
+<div aria-describedby="lst-o002-p01-scalars-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<pre><code>'int'</code></pre>
+</div>
+</figure>
+</div>
+</div>
+<p>Call <code>type(...)</code> with the other names to check their types one at a time. Lists, tuples, loops, and comprehensions are deliberately left until P02; this primer does not need them yet.</p>
+<p><code>None</code> is different from <code>0</code>, <code>False</code>, and the empty string <code>""</code>. It indicates that no value has been supplied. Do not use <code>None</code> as a number.</p>
+<p>The basic arithmetic operators are <code>+</code>, <code>-</code>, <code>*</code>, <code>/</code>, <code>//</code>, <code>%</code>, and <code>**</code>. Division with <code>/</code> produces a <code>float</code>; <code>//</code> is floor division; <code>%</code> gives the remainder consistent with floor division; and <code>**</code> is exponentiation.</p>
+<p></p>
+<div id="cell-lst-o002-p01-operators" class="cell" data-execution_count="4">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>sum_result <span class="op">=</span> <span class="dv">7</span> <span class="op">+</span> <span class="dv">2</span></span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>difference <span class="op">=</span> <span class="dv">7</span> <span class="op">-</span> <span class="dv">2</span></span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>product <span class="op">=</span> <span class="dv">7</span> <span class="op">*</span> <span class="dv">2</span></span>
+<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a>quotient <span class="op">=</span> <span class="dv">7</span> <span class="op">/</span> <span class="dv">2</span></span>
+<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a>floor_quotient <span class="op">=</span> <span class="dv">7</span> <span class="op">//</span> <span class="dv">2</span></span>
+<span id="cb8-6"><a href="#cb8-6" aria-hidden="true" tabindex="-1"></a>remainder <span class="op">=</span> <span class="dv">7</span> <span class="op">%</span> <span class="dv">2</span></span>
+<span id="cb8-7"><a href="#cb8-7" aria-hidden="true" tabindex="-1"></a>power <span class="op">=</span> <span class="dv">7</span><span class="op">**</span><span class="dv">2</span></span>
+<span id="cb8-8"><a href="#cb8-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-9"><a href="#cb8-9" aria-hidden="true" tabindex="-1"></a>power</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div id="lst-o002-p01-operators" class="cell-output cell-output-display listing quarto-float quarto-figure quarto-figure-left anchored" data-execution_count="4">
+<figure class="quarto-float quarto-float-lst figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-lst quarto-uncaptioned" id="lst-o002-p01-operators-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Listing&nbsp;2.4
+</figcaption>
+<div aria-describedby="lst-o002-p01-operators-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<pre><code>49</code></pre>
+</div>
+</figure>
+</div>
+</div>
+<p>All seven names still hold scalar values. No collection has been created; lists and tuples are introduced in P02.</p>
+<p>The comparisons <code>==</code>, <code>!=</code>, <code>&lt;</code>, <code>&lt;=</code>, <code>&gt;</code>, and <code>&gt;=</code> produce <code>bool</code> values. The operators <code>and</code>, <code>or</code>, and <code>not</code> combine truth values. Use parentheses when the order of operations needs to be clear to the reader.</p>
+</section>
+<section id="sec-o002-p01-calls-imports-help" class="level2" data-number="2.5">
+<h2 data-number="2.5" class="anchored" data-anchor-id="sec-o002-p01-calls-imports-help"><span class="header-section-number">2.5</span> Function calls, imports, and help</h2>
+<p>A function accepts arguments and may return a value. In <code>round(3.14159, ndigits=3)</code>, <code>3.14159</code> is a positional argument and <code>ndigits=3</code> is a keyword argument.</p>
+<div id="cell-lst-o002-p01-function-call" class="cell" data-execution_count="5">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="bu">round</span>(<span class="fl">3.14159</span>, ndigits<span class="op">=</span><span class="dv">3</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div id="lst-o002-p01-function-call" class="cell-output cell-output-display listing quarto-float quarto-figure quarto-figure-left anchored" data-execution_count="5">
+<figure class="quarto-float quarto-float-lst figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-lst quarto-uncaptioned" id="lst-o002-p01-function-call-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Listing&nbsp;2.5
+</figcaption>
+<div aria-describedby="lst-o002-p01-function-call-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<pre><code>3.142</code></pre>
+</div>
+</figure>
+</div>
+</div>
+<p>A module groups reusable names. Import the <code>math</code> module, then include the module name so that the function’s origin remains visible.</p>
+<p></p>
+<div id="cell-lst-o002-p01-import" class="cell" data-execution_count="6">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> math</span>
+<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a>radius <span class="op">=</span> <span class="dv">3</span></span>
+<span id="cb12-4"><a href="#cb12-4" aria-hidden="true" tabindex="-1"></a>circle_area_value <span class="op">=</span> math.pi <span class="op">*</span> radius<span class="op">**</span><span class="dv">2</span></span>
+<span id="cb12-5"><a href="#cb12-5" aria-hidden="true" tabindex="-1"></a>circle_area_value</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div id="lst-o002-p01-import" class="cell-output cell-output-display listing quarto-float quarto-figure quarto-figure-left anchored" data-execution_count="6">
+<figure class="quarto-float quarto-float-lst figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-lst quarto-uncaptioned" id="lst-o002-p01-import-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Listing&nbsp;2.6
+</figcaption>
+<div aria-describedby="lst-o002-p01-import-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<pre><code>28.274333882308138</code></pre>
+</div>
+</figure>
+</div>
+</div>
+<p>Use <code>help(math.sqrt)</code> in Python or <code>math.sqrt?</code> in a Jupyter cell to view local documentation. Help explains a function’s contract; it does not guarantee that the function is suitable for your question. Check the meaning of the arguments, units, domain, return value, and possible errors.</p>
+</section>
+<section id="sec-o002-p01-cells" class="level2" data-number="2.6">
+<h2 data-number="2.6" class="anchored" data-anchor-id="sec-o002-p01-cells"><span class="header-section-number">2.6</span> Jupyter cells and Quarto blocks</h2>
+<p>A Jupyter notebook has code cells and Markdown cells. Code cells are sent to the Python kernel; Markdown cells contain explanations, equations, and the connections between questions and results. Quarto uses fenced code blocks in <code>.qmd</code> files and can execute them when building HTML or PDF.</p>
+<p>The source of a Quarto code block looks like this:</p>
+<pre class="text"><code>~~~{python}
+value = 6 * 7
+value
+~~~</code></pre>
+<p>Running one cell does not automatically run all the cells above it. The kernel retains names while its process is alive. Cell execution numbers show the order in which cells actually ran; a cell’s position on the page shows only the source order. This distinction matters for reproducibility.</p>
+</section>
+<section id="sec-o002-p01-computation-display" class="level2" data-number="2.7">
+<h2 data-number="2.7" class="anchored" data-anchor-id="sec-o002-p01-computation-display"><span class="header-section-number">2.7</span> Computation is not display</h2>
+<p>Python can compute a value without displaying it. In a notebook, the value of the last expression is usually passed to the display mechanism. Assignment usually does not display a representation of the value. <code>print(...)</code> writes text to standard output. In an ordinary script, a bare expression such as <code>2 + 3</code> is still evaluated but is not automatically printed.</p>
+<div id="lst-o002-p01-compute-display" class="cell listing quarto-float quarto-figure quarto-figure-left anchored" data-execution_count="7">
+<figure class="quarto-float quarto-float-lst figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-lst quarto-uncaptioned" id="lst-o002-p01-compute-display-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Listing&nbsp;2.7
+</figcaption>
+<div aria-describedby="lst-o002-p01-compute-display-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a>computed_value <span class="op">=</span> <span class="dv">2</span> <span class="op">+</span> <span class="dv">3</span></span>
+<span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a>display_text <span class="op">=</span> <span class="ss">f"2 + 3 = </span><span class="sc">{</span>computed_value<span class="sc">}</span><span class="ss">"</span></span>
+<span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(display_text)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>2 + 3 = 5</code></pre>
+</div>
+</div>
+</figure>
+</div>
+<p><code>computed_value</code> is an <code>int</code> with value 5. <code>display_text</code> is a <code>str</code> chosen for communication. An attractive display does not prove that a computation is correct, and a value in memory is not yet a saved artifact. If a result needs to be audited, save the data and metadata in specified files.</p>
+<p>Quarto can capture cell output for inclusion in the reader. That output still needs interpretation: is it a value, diagnostic text, a figure, or an error message?</p>
+</section>
+<section id="sec-o002-p01-tracebacks" class="level2" data-number="2.8">
+<h2 data-number="2.8" class="anchored" data-anchor-id="sec-o002-p01-tracebacks"><span class="header-section-number">2.8</span> Reading a traceback</h2>
+<p>When Python fails, it displays a <strong>traceback</strong>. Read the last line first: it gives the error type and a short message. Then find the nearest frame that points to your file and line of code. The frames above it explain the chain of calls that brought execution there.</p>
+<pre class="text"><code>Traceback (most recent call last):
+  File "experiment.py", line 2, in &lt;module&gt;
+    result = data * 2
+NameError: name 'data' is not defined</code></pre>
+<p><code>NameError</code> means that a name has not been bound in the namespace being used. <code>TypeError</code> usually means that an operation received an unsuitable type of value. <code>ZeroDivisionError</code> indicates division by zero. <code>SyntaxError</code> means that the source could not be parsed as a Python program. The message is initial evidence, not a reason to delete lines at random.</p>
+<p>In P01, run a failing example in a console or practice cell, read the traceback, and then correct its cause. The <code>try</code>/<code>except</code> syntax is taught in P02; the book’s supplied checking blocks may use it as scaffolding, but you are not yet expected to write that structure yourself. Do not hide failures throughout the program merely to make the output look green.</p>
+</section>
+<section id="sec-o002-p01-script" class="level2" data-number="2.9">
+<h2 data-number="2.9" class="anchored" data-anchor-id="sec-o002-p01-script"><span class="header-section-number">2.9</span> Your first script and local record</h2>
+<p>A <code>.py</code> file is script source that can be run again. From the project root, run the P01 companion:</p>
+<pre class="text"><code>python source/code/primer01_execution.py --output output/p01-results.json</code></pre>
+<p>The script computes the same example each time and writes a JSON record. It also prints one location message so that a person can tell which file was created. Open <code>output/p01-results.json</code> as text. The <code>computed_value</code> field stores the computed value, while <code>display_text</code> stores the text chosen for the reader. The runtime fields name the Python implementation and version that actually ran the script.</p>
+<p>For now, simply understand that the terminal runs the file from beginning to end. Module structure and the main part of a script are discussed in P02.</p>
+</section>
+<section id="sec-o002-p01-hidden-state" class="level2" data-number="2.10">
+<h2 data-number="2.10" class="anchored" data-anchor-id="sec-o002-p01-hidden-state"><span class="header-section-number">2.10</span> Hidden state and restart-and-run-all</h2>
+<p>Consider the following two cells.</p>
+<pre class="text"><code># Cell A
+data = 7
+
+# Cell B
+result = data * 2</code></pre>
+<p>If Cell A has run before, Cell B may succeed even after Cell A is moved, changed, or deleted from the notebook. The old value of <code>data</code> remains alive in the kernel. The notebook appears correct, but the visible source is not sufficient to produce that result. This is <strong>hidden state</strong>.</p>
+<p>The compulsory check before accepting a notebook is to:</p>
+<ol type="1">
+<li>save the source;</li>
+<li>select <strong>Restart Kernel and Run All Cells</strong>;</li>
+<li>run the cells in source order from a clean namespace;</li>
+<li>make sure no unrecorded manual input is required; and</li>
+<li>compare the generated artifacts with the expected results.</li>
+</ol>
+<p>The companion notebook provides three state checks that can be run directly from the Jupyter interface. The required test is to run the last cell with old state, restart the kernel, show that the cell fails on its own, and then select <strong>Restart Kernel and Run All Cells</strong> to show that the complete source sequence succeeds. The code companion also provides <code>run_cells</code> for the test suite; tuples, dictionaries, and exception handling within that scaffolding are discussed in P02. The notebook deliberately retains the cross-edition fixture name <code>hasil</code> (Indonesian for <code>result</code>) so the hidden-state sequence and its versioned receipt remain directly comparable with the source edition.</p>
+<p>A successful restart-and-run-all demonstrates that the recorded cell sequence can execute in the current environment. It does not yet prove that the mathematical model is appropriate or that another environment will produce identical bytes.</p>
+<p>The same exercise is available in the <a href="../notebooks/o002-p01-clean-kernel.ipynb">P01 clean-kernel notebook</a>.</p>
+<p>The notebook runs locally and contains all three checks in complete source order; its kernelspec metadata points to the project’s frozen <code>o002-frozen</code> environment.</p>
+</section>
+<section id="sec-o002-p01-exercises" class="level2" data-number="2.11">
+<h2 data-number="2.11" class="anchored" data-anchor-id="sec-o002-p01-exercises"><span class="header-section-number">2.11</span> Exercises</h2>
+<section id="ex-o002-p01-01" class="level3" data-number="2.11.1">
+<h3 data-number="2.11.1" class="anchored" data-anchor-id="ex-o002-p01-01"><span class="header-section-number">2.11.1</span> Exercise 1 - values, types, and operators</h3>
+<p>Create five names: <code>count=8</code>, <code>tolerance=0.01</code>, <code>label="test A"</code>, a boolean <code>passed</code> that checks whether <code>count &gt; 5</code>, and <code>note=None</code>. Also calculate the floor quotient and remainder when dividing <code>count</code> by 3. Run the code.</p>
+<div class="callout callout-style-default callout-note callout-titled" title="Hint">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-1-contents" aria-controls="callout-1" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Hint
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-1" class="callout-1-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>Use <code>//</code> for the floor quotient, <code>%</code> for the remainder, and <code>type(...)</code> to check the types of the values.</p>
+</div>
+</div>
+</div>
+<div class="callout callout-style-default callout-important callout-titled" title="Self-check">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span>Self-check
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Add the following checks below your code. The cell should finish without an <code>AssertionError</code>.</p>
+<div id="chk-o002-p01-01" class="cell" data-execution_count="8">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb20"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> <span class="bu">type</span>(count) <span class="kw">is</span> <span class="bu">int</span></span>
+<span id="cb20-2"><a href="#cb20-2" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> <span class="bu">type</span>(tolerance) <span class="kw">is</span> <span class="bu">float</span></span>
+<span id="cb20-3"><a href="#cb20-3" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> <span class="bu">type</span>(label) <span class="kw">is</span> <span class="bu">str</span></span>
+<span id="cb20-4"><a href="#cb20-4" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> <span class="bu">type</span>(passed) <span class="kw">is</span> <span class="bu">bool</span> <span class="kw">and</span> passed <span class="kw">is</span> <span class="va">True</span></span>
+<span id="cb20-5"><a href="#cb20-5" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> note <span class="kw">is</span> <span class="va">None</span></span>
+<span id="cb20-6"><a href="#cb20-6" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> count <span class="op">//</span> <span class="dv">3</span> <span class="op">==</span> <span class="dv">2</span></span>
+<span id="cb20-7"><a href="#cb20-7" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> count <span class="op">%</span> <span class="dv">3</span> <span class="op">==</span> <span class="dv">2</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</div>
+</div>
+<div class="callout callout-style-default callout-tip callout-titled" title="Answer and solution">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-3-contents" aria-controls="callout-3" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Answer and solution
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-3" class="callout-3-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<div id="sol-o002-p01-01" class="cell proof solution" data-execution_count="9">
+<p><span class="proof-title"><em>Solution 2.1</em>. </span></p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb21"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a>count <span class="op">=</span> <span class="dv">8</span></span>
+<span id="cb21-2"><a href="#cb21-2" aria-hidden="true" tabindex="-1"></a>tolerance <span class="op">=</span> <span class="fl">0.01</span></span>
+<span id="cb21-3"><a href="#cb21-3" aria-hidden="true" tabindex="-1"></a>label <span class="op">=</span> <span class="st">"test A"</span></span>
+<span id="cb21-4"><a href="#cb21-4" aria-hidden="true" tabindex="-1"></a>passed <span class="op">=</span> count <span class="op">&gt;</span> <span class="dv">5</span></span>
+<span id="cb21-5"><a href="#cb21-5" aria-hidden="true" tabindex="-1"></a>note <span class="op">=</span> <span class="va">None</span></span>
+<span id="cb21-6"><a href="#cb21-6" aria-hidden="true" tabindex="-1"></a>floor_quotient <span class="op">=</span> count <span class="op">//</span> <span class="dv">3</span></span>
+<span id="cb21-7"><a href="#cb21-7" aria-hidden="true" tabindex="-1"></a>remainder <span class="op">=</span> count <span class="op">%</span> <span class="dv">3</span></span>
+<span id="cb21-8"><a href="#cb21-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb21-9"><a href="#cb21-9" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> floor_quotient <span class="op">==</span> <span class="dv">2</span></span>
+<span id="cb21-10"><a href="#cb21-10" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> remainder <span class="op">==</span> <span class="dv">2</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>Each name is bound to the value produced by its right-hand side. The comparison <code>count &gt; 5</code> produces a <code>bool</code>; <code>None</code> is not the number zero.</p>
+</div>
+</div>
+</div>
+</section>
+<section id="ex-o002-p01-02" class="level3" data-number="2.11.2">
+<h3 data-number="2.11.2" class="anchored" data-anchor-id="ex-o002-p01-02"><span class="header-section-number">2.11.2</span> Exercise 2 - imports, calls, and help</h3>
+<p>Import the <code>math</code> module, then calculate the area of a circle of radius 3 using <code>circle_area</code> from the P01 companion. Use local help to find the meaning of <code>math.isclose</code>, then compare the function result with <code>math.pi * 3**2</code>.</p>
+<div class="callout callout-style-default callout-note callout-titled" title="Hint">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-4-contents" aria-controls="callout-4" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Hint
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-4" class="callout-4-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>Import the companion with <code>from source.code.primer01_execution import circle_area</code>. Call <code>help(math.isclose)</code> in a separate console if the output is long.</p>
+</div>
+</div>
+</div>
+<div class="callout callout-style-default callout-important callout-titled" title="Self-check">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span>Self-check
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<div id="chk-o002-p01-02" class="cell" data-execution_count="10">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb22"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> math</span>
+<span id="cb22-2"><a href="#cb22-2" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> source.code.primer01_execution <span class="im">import</span> circle_area</span>
+<span id="cb22-3"><a href="#cb22-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb22-4"><a href="#cb22-4" aria-hidden="true" tabindex="-1"></a>exercise_area <span class="op">=</span> circle_area(<span class="dv">3</span>)</span>
+<span id="cb22-5"><a href="#cb22-5" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> math.isclose(exercise_area, math.pi <span class="op">*</span> <span class="dv">9</span>, rel_tol<span class="op">=</span><span class="fl">0.0</span>, abs_tol<span class="op">=</span><span class="fl">1e-15</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</div>
+</div>
+<div class="callout callout-style-default callout-tip callout-titled" title="Answer and solution">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-6-contents" aria-controls="callout-6" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Answer and solution
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-6" class="callout-6-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<div id="sol-o002-p01-02" class="cell proof solution" data-execution_count="11">
+<p><span class="proof-title"><em>Solution 2.2</em>. </span></p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb23"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> math</span>
+<span id="cb23-2"><a href="#cb23-2" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> source.code.primer01_execution <span class="im">import</span> circle_area</span>
+<span id="cb23-3"><a href="#cb23-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb23-4"><a href="#cb23-4" aria-hidden="true" tabindex="-1"></a>exercise_radius <span class="op">=</span> <span class="dv">3</span></span>
+<span id="cb23-5"><a href="#cb23-5" aria-hidden="true" tabindex="-1"></a>exercise_area <span class="op">=</span> circle_area(exercise_radius)</span>
+<span id="cb23-6"><a href="#cb23-6" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> math.isclose(</span>
+<span id="cb23-7"><a href="#cb23-7" aria-hidden="true" tabindex="-1"></a>    exercise_area,</span>
+<span id="cb23-8"><a href="#cb23-8" aria-hidden="true" tabindex="-1"></a>    math.pi <span class="op">*</span> exercise_radius<span class="op">**</span><span class="dv">2</span>,</span>
+<span id="cb23-9"><a href="#cb23-9" aria-hidden="true" tabindex="-1"></a>    rel_tol<span class="op">=</span><span class="fl">0.0</span>,</span>
+<span id="cb23-10"><a href="#cb23-10" aria-hidden="true" tabindex="-1"></a>    abs_tol<span class="op">=</span><span class="fl">1e-15</span>,</span>
+<span id="cb23-11"><a href="#cb23-11" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>The import provides a module or function name. The call supplies the argument 3 and returns a value. The <code>isclose</code> documentation explains the relative and absolute tolerances that form part of the check.</p>
+</div>
+</div>
+</div>
+</section>
+<section id="ex-o002-p01-03" class="level3" data-number="2.11.3">
+<h3 data-number="2.11.3" class="anchored" data-anchor-id="ex-o002-p01-03"><span class="header-section-number">2.11.3</span> Exercise 3 - reading and fixing a traceback</h3>
+<p>Call <code>circle_area(-2)</code>, read the traceback, and state the error type and its final message. Then correct the input to 2 without changing the function merely to hide the error.</p>
+<div class="callout callout-style-default callout-note callout-titled" title="Hint">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-7-contents" aria-controls="callout-7" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Hint
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-7" class="callout-7-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>The last line names <code>ValueError</code>. Run the failure in a separate console. The following check is supplied scaffolding; its <code>try</code>/<code>except</code> syntax will be covered in P02.</p>
+</div>
+</div>
+</div>
+<div class="callout callout-style-default callout-important callout-titled" title="Self-check">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span>Self-check
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<div id="chk-o002-p01-03" class="cell" data-execution_count="12">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb24"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb24-1"><a href="#cb24-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> source.code.primer01_execution <span class="im">import</span> circle_area</span>
+<span id="cb24-2"><a href="#cb24-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb24-3"><a href="#cb24-3" aria-hidden="true" tabindex="-1"></a><span class="cf">try</span>:</span>
+<span id="cb24-4"><a href="#cb24-4" aria-hidden="true" tabindex="-1"></a>    circle_area(<span class="op">-</span><span class="dv">2</span>)</span>
+<span id="cb24-5"><a href="#cb24-5" aria-hidden="true" tabindex="-1"></a><span class="cf">except</span> <span class="pp">ValueError</span> <span class="im">as</span> radius_error:</span>
+<span id="cb24-6"><a href="#cb24-6" aria-hidden="true" tabindex="-1"></a>    <span class="cf">assert</span> <span class="bu">str</span>(radius_error) <span class="op">==</span> <span class="st">"radius must not be negative"</span></span>
+<span id="cb24-7"><a href="#cb24-7" aria-hidden="true" tabindex="-1"></a><span class="cf">else</span>:</span>
+<span id="cb24-8"><a href="#cb24-8" aria-hidden="true" tabindex="-1"></a>    <span class="cf">raise</span> <span class="pp">AssertionError</span>(<span class="st">"negative input should have been rejected"</span>)</span>
+<span id="cb24-9"><a href="#cb24-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb24-10"><a href="#cb24-10" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> circle_area(<span class="dv">2</span>) <span class="op">&gt;</span> <span class="dv">0</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</div>
+</div>
+<div class="callout callout-style-default callout-tip callout-titled" title="Answer and solution">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-9-contents" aria-controls="callout-9" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Answer and solution
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-9" class="callout-9-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>The type is <code>ValueError</code> and the message is <code>radius must not be negative</code>. The function rejects input outside its contract. The correct solution is to supply a nonnegative radius or correct the data source, not to remove the check.</p>
+<div id="sol-o002-p01-03" class="cell proof solution" data-execution_count="13">
+<p><span class="proof-title"><em>Solution 2.3</em>. </span></p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb25"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb25-1"><a href="#cb25-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> source.code.primer01_execution <span class="im">import</span> circle_area</span>
+<span id="cb25-2"><a href="#cb25-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb25-3"><a href="#cb25-3" aria-hidden="true" tabindex="-1"></a>valid_radius <span class="op">=</span> <span class="dv">2</span></span>
+<span id="cb25-4"><a href="#cb25-4" aria-hidden="true" tabindex="-1"></a>valid_area <span class="op">=</span> circle_area(valid_radius)</span>
+<span id="cb25-5"><a href="#cb25-5" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> valid_area <span class="op">&gt;</span> <span class="dv">0</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section id="ex-o002-p01-04" class="level3" data-number="2.11.4">
+<h3 data-number="2.11.4" class="anchored" data-anchor-id="ex-o002-p01-04"><span class="header-section-number">2.11.4</span> Exercise 4 - computation, display, and scripts</h3>
+<p>Run the P01 script from the terminal. In Python, call <code>computation_and_display(8, 5)</code>. Identify the field that stores the computed result and the field that stores only display text. Explain why printing text is not the same as saving a JSON record.</p>
+<div class="callout callout-style-default callout-note callout-titled" title="Hint">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-10-contents" aria-controls="callout-10" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Hint
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-10" class="callout-10-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>The computed value has type <code>int</code>; the display has type <code>str</code>. <code>print</code> sends text to standard output, whereas the script writes bytes to the specified path. Dictionary indexing in the checking block is supplied scaffolding and will be explained in P02.</p>
+</div>
+</div>
+</div>
+<div class="callout callout-style-default callout-important callout-titled" title="Self-check">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span>Self-check
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<div id="chk-o002-p01-04" class="cell" data-execution_count="14">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb26"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb26-1"><a href="#cb26-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> source.code.primer01_execution <span class="im">import</span> computation_and_display</span>
+<span id="cb26-2"><a href="#cb26-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb26-3"><a href="#cb26-3" aria-hidden="true" tabindex="-1"></a>display_record <span class="op">=</span> computation_and_display(<span class="dv">8</span>, <span class="dv">5</span>)</span>
+<span id="cb26-4"><a href="#cb26-4" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> display_record[<span class="st">"computed_value"</span>] <span class="op">==</span> <span class="dv">13</span></span>
+<span id="cb26-5"><a href="#cb26-5" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> display_record[<span class="st">"display_text"</span>] <span class="op">==</span> <span class="st">"8 + 5 = 13"</span></span>
+<span id="cb26-6"><a href="#cb26-6" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> <span class="bu">type</span>(display_record[<span class="st">"computed_value"</span>]) <span class="kw">is</span> <span class="bu">int</span></span>
+<span id="cb26-7"><a href="#cb26-7" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> <span class="bu">type</span>(display_record[<span class="st">"display_text"</span>]) <span class="kw">is</span> <span class="bu">str</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</div>
+</div>
+<div class="callout callout-style-default callout-tip callout-titled" title="Answer and solution">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-12-contents" aria-controls="callout-12" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Answer and solution
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-12" class="callout-12-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<div id="sol-o002-p01-04" class="cell proof solution" data-execution_count="15">
+<p><span class="proof-title"><em>Solution 2.4</em>. </span></p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb27"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb27-1"><a href="#cb27-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> source.code.primer01_execution <span class="im">import</span> computation_and_display</span>
+<span id="cb27-2"><a href="#cb27-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb27-3"><a href="#cb27-3" aria-hidden="true" tabindex="-1"></a>display_record <span class="op">=</span> computation_and_display(<span class="dv">8</span>, <span class="dv">5</span>)</span>
+<span id="cb27-4"><a href="#cb27-4" aria-hidden="true" tabindex="-1"></a>value_computed <span class="op">=</span> display_record[<span class="st">"computed_value"</span>]</span>
+<span id="cb27-5"><a href="#cb27-5" aria-hidden="true" tabindex="-1"></a>text_displayed <span class="op">=</span> display_record[<span class="st">"display_text"</span>]</span>
+<span id="cb27-6"><a href="#cb27-6" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> value_computed <span class="op">==</span> <span class="dv">13</span></span>
+<span id="cb27-7"><a href="#cb27-7" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> text_displayed.endswith(<span class="st">"= 13"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>Terminal text can disappear when the terminal closes, and it does not bind the result to a runtime version or parameters. The script’s JSON file is an artifact that can be read again, checked, and hashed. Both still need to be evaluated against the actual mathematical question.</p>
+</div>
+</div>
+</div>
+</section>
+<section id="ex-o002-p01-05" class="level3" data-number="2.11.5">
+<h3 data-number="2.11.5" class="anchored" data-anchor-id="ex-o002-p01-05"><span class="header-section-number">2.11.5</span> Exercise 5 - clean kernels and hidden state</h3>
+<p>Use the P01 notebook to demonstrate three facts: Cell B succeeds in an old kernel that has run Cell A; Cell B fails with <code>NameError</code> in a clean kernel; and the sequence A followed by B succeeds after <strong>Restart Kernel and Run All Cells</strong>. This is a compulsory mastery exercise.</p>
+<div class="callout callout-style-default callout-note callout-titled" title="Hint">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-13-contents" aria-controls="callout-13" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Hint
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-13" class="callout-13-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>Open <code>source/notebooks/o002-p01-clean-kernel.ipynb</code>. Follow the three marked states in the notebook and do not add unrecorded manual values. The following checking block is project-test scaffolding that you only need to run in P01; the lists, <code>Path</code>, attributes, keyword arguments, <code>subprocess</code>, and <code>sys</code> it uses are discussed in P02 or later project units.</p>
+</div>
+</div>
+</div>
+<div class="callout callout-style-default callout-important callout-titled" title="Self-check">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span>Self-check
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<div id="chk-o002-p01-05" class="cell" data-execution_count="16">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb28"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb28-1"><a href="#cb28-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> pathlib <span class="im">import</span> Path</span>
+<span id="cb28-2"><a href="#cb28-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> subprocess</span>
+<span id="cb28-3"><a href="#cb28-3" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> sys</span>
+<span id="cb28-4"><a href="#cb28-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb28-5"><a href="#cb28-5" aria-hidden="true" tabindex="-1"></a>kernel_test <span class="op">=</span> subprocess.run(</span>
+<span id="cb28-6"><a href="#cb28-6" aria-hidden="true" tabindex="-1"></a>    [</span>
+<span id="cb28-7"><a href="#cb28-7" aria-hidden="true" tabindex="-1"></a>        sys.executable,</span>
+<span id="cb28-8"><a href="#cb28-8" aria-hidden="true" tabindex="-1"></a>        <span class="st">"-m"</span>,</span>
+<span id="cb28-9"><a href="#cb28-9" aria-hidden="true" tabindex="-1"></a>        <span class="st">"unittest"</span>,</span>
+<span id="cb28-10"><a href="#cb28-10" aria-hidden="true" tabindex="-1"></a>        <span class="st">"tests.test_primer01.Primer01NotebookKernelTests"</span>,</span>
+<span id="cb28-11"><a href="#cb28-11" aria-hidden="true" tabindex="-1"></a>    ],</span>
+<span id="cb28-12"><a href="#cb28-12" aria-hidden="true" tabindex="-1"></a>    cwd<span class="op">=</span>Path.cwd(),</span>
+<span id="cb28-13"><a href="#cb28-13" aria-hidden="true" tabindex="-1"></a>    capture_output<span class="op">=</span><span class="va">True</span>,</span>
+<span id="cb28-14"><a href="#cb28-14" aria-hidden="true" tabindex="-1"></a>    text<span class="op">=</span><span class="va">True</span>,</span>
+<span id="cb28-15"><a href="#cb28-15" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb28-16"><a href="#cb28-16" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> kernel_test.returncode <span class="op">==</span> <span class="dv">0</span>, kernel_test.stdout <span class="op">+</span> kernel_test.stderr</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</div>
+</div>
+<div class="callout callout-style-default callout-tip callout-titled" title="Answer and solution">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-15-contents" aria-controls="callout-15" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Answer and solution
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-15" class="callout-15-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<div id="cell-sol-o002-p01-05" class="cell" data-execution_count="17">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb29"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb29-1"><a href="#cb29-1" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> <span class="st">"OK"</span> <span class="kw">in</span> kernel_test.stderr</span>
+<span id="cb29-2"><a href="#cb29-2" aria-hidden="true" tabindex="-1"></a>notebook_check_result <span class="op">=</span> <span class="st">"actual kernel: fails out of order; clean run-all passes"</span></span>
+<span id="cb29-3"><a href="#cb29-3" aria-hidden="true" tabindex="-1"></a>notebook_check_result</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div id="sol-o002-p01-05" class="cell-output cell-output-display proof solution" data-execution_count="17">
+<p><span class="proof-title"><em>Solution 2.5</em>. </span></p>
+<pre><code>'actual kernel: fails out of order; clean run-all passes'</code></pre>
+</div>
+</div>
+<p>The test starts a real Jupyter kernel. Cell B alone fails with <code>NameError</code>, whereas the complete notebook runs Cell A followed by Cell B in a new kernel and produces 14. The source order, not an old history of clicks, is the evidence that can be executed again.</p>
+</div>
+</div>
+</div>
+</section>
+</section>
+<section id="sec-o002-p01-summary" class="level2" data-number="2.12">
+<h2 data-number="2.12" class="anchored" data-anchor-id="sec-o002-p01-summary"><span class="header-section-number">2.12</span> Summary</h2>
+<ul>
+<li>A terminal runs commands with a particular runtime and working directory.</li>
+<li>An expression produces a value; assignment binds that value to a name.</li>
+<li><code>int</code>, <code>float</code>, <code>str</code>, <code>bool</code>, and <code>None</code> have different roles.</li>
+<li>Functions are called with arguments; modules are imported; local help explains contracts that need to be checked.</li>
+<li>Notebooks and Quarto execute cells, whereas a script executes a file from the beginning. Execution order is part of the experiment.</li>
+<li>A computed value, display text, and a saved artifact are not the same thing.</li>
+<li>A traceback gives the location, type, and message of an error; read it before fixing the code.</li>
+<li>Restart Kernel and Run All Cells detects hidden state, but does not replace mathematical checks or a frozen environment.</li>
+</ul>
+
+
+</section>
+
+</main> <!-- /main -->
+<script>
+(function () {
+  "use strict";
+
+  const selectors = "main table.table, main math[display='block']";
+
+  function labelFor(element) {
+    if (element.matches("table")) {
+      const caption = element.querySelector("caption");
+      return caption && caption.textContent.trim()
+        ? `Scrollable table: ${caption.textContent.trim()}`
+        : "Horizontally scrollable table";
+    }
+    return "Horizontally scrollable formula";
+  }
+
+  function wrapperFor(element) {
+    const parent = element.parentElement;
+    if (parent && parent.classList.contains("o002-scroll-region")) {
+      return parent;
+    }
+    const wrapper = document.createElement("div");
+    wrapper.className = "o002-scroll-region";
+    element.before(wrapper);
+    wrapper.append(element);
+    return wrapper;
+  }
+
+  function update(wrapper) {
+    const overflows = wrapper.scrollWidth > wrapper.clientWidth + 1;
+    if (overflows) {
+      wrapper.tabIndex = 0;
+      wrapper.setAttribute("role", "region");
+      wrapper.setAttribute("aria-label", wrapper.dataset.o002Label);
+    } else {
+      wrapper.removeAttribute("tabindex");
+      wrapper.removeAttribute("role");
+      wrapper.removeAttribute("aria-label");
+    }
+  }
+
+  function initialize() {
+    const wrappers = [];
+    document.querySelectorAll(selectors).forEach((element) => {
+      const wrapper = wrapperFor(element);
+      wrapper.dataset.o002Label = labelFor(element);
+      wrappers.push(wrapper);
+    });
+    const refresh = () => wrappers.forEach(update);
+    refresh();
+    window.addEventListener("resize", refresh, { passive: true });
+
+    document
+      .querySelectorAll(".callout-header[data-bs-toggle='collapse']")
+      .forEach((header) => {
+        header.tabIndex = 0;
+        header.setAttribute("role", "button");
+        header.addEventListener("keydown", (event) => {
+          if (event.key !== "Enter" && event.key !== " ") {
+            return;
+          }
+          event.preventDefault();
+          header.click();
+        });
+      });
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", initialize, { once: true });
+  } else {
+    initialize();
+  }
+})();
+</script>
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+<nav class="page-navigation">
+  <div class="nav-page nav-page-previous">
+      <a href="../../index.html" class="pagination-link" aria-label="Introduction">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Introduction</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="../../source/units/p02-kontrol-koleksi-fungsi-modul-berkas.html" class="pagination-link" aria-label="Control Flow, Collections, Functions, Modules, and Files">
+        <span class="nav-page-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Control Flow, Collections, Functions, Modules, and Files</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+
+
+
+
+</body></html>

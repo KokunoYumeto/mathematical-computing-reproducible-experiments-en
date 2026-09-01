@@ -1,0 +1,27 @@
+{
+  "checks": {
+    "exit_code_zero": true,
+    "fatal_patterns_absent": true,
+    "no_execute_daemon": true,
+    "process_tree_waited": true
+  },
+  "counts": {
+    "fatal_pattern_occurrences": 0,
+    "latex_passes": 3,
+    "overfull_boxes": 0,
+    "underfull_boxes": 0,
+    "warnings": 0
+  },
+  "edition_version": "2026.08.31.en1",
+  "exit_code": 0,
+  "fatal_patterns": {
+    "emergency_stop": 0,
+    "fatal_error": 0,
+    "latex_error": 0,
+    "quarto_error": 0,
+    "traceback": 0
+  },
+  "language": "en",
+  "schema": "o002.render-log-qa.v1",
+  "successful": true
+}

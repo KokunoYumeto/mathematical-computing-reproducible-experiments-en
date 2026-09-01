@@ -1,0 +1,63 @@
+{
+  "assumptions": {
+    "sqrt_x_squared_for_positive_x": "Symbol('x', positive=True)",
+    "sqrt_x_squared_for_real_x": "Abs(Symbol('x', real=True))"
+  },
+  "core_sha256": "a8c88e64377b2983bdec23887ed5d899eec109ae56587f7ea074088a27d20f41",
+  "domain_sensitive_cancellation": {
+    "cancelled": "Add(Symbol('x'), Integer(1))",
+    "excluded_from_original_domain": [
+      "1"
+    ],
+    "original": "Mul(Pow(Add(Symbol('x'), Integer(-1)), Integer(-1)), Add(Pow(Symbol('x'), Integer(2)), Integer(-1)))",
+    "same_function_with_original_domains": false,
+    "same_values_on_common_domain": true
+  },
+  "exact_fraction": {
+    "expression": "1/10 + 2/10",
+    "result": "3/10"
+  },
+  "exact_real_solutions": {
+    "equation": "x**2 = 2",
+    "solutions": [
+      "-sqrt(2)",
+      "sqrt(2)"
+    ],
+    "zero_residuals": [
+      true,
+      true
+    ]
+  },
+  "expression_and_value": {
+    "expression": "Add(Pow(Symbol('x'), Integer(2)), Integer(-1))",
+    "substitution": {
+      "x": "3"
+    },
+    "value": "8"
+  },
+  "factorization": {
+    "expands_back": true,
+    "factored": "Mul(Add(Symbol('x'), Integer(-1)), Add(Symbol('x'), Integer(1)), Add(Pow(Symbol('x'), Integer(2)), Integer(1)))",
+    "polynomial": "Add(Pow(Symbol('x'), Integer(4)), Integer(-1))"
+  },
+  "polynomial_equivalence": {
+    "expanded_difference_is_zero": true,
+    "left": "Pow(Add(Symbol('x'), Integer(1)), Integer(2))",
+    "right": "Add(Pow(Symbol('x'), Integer(2)), Mul(Integer(2), Symbol('x')), Integer(1))",
+    "structurally_equal": false
+  },
+  "runtime": {
+    "sympy": "1.13.3"
+  },
+  "sage_bridge": {
+    "executable_lab": "source/code/unit05_sage_lab.py",
+    "receipt": "output/unit05-sage-results.json",
+    "remote_service_satisfies_requirement": false,
+    "required_for_baseline": true,
+    "required_runtime": "SageMath 9.5",
+    "runtime_command": "/usr/bin/sage -python",
+    "source": "from sage.all import PolynomialRing, QQ, SR, solve\nR = PolynomialRing(QQ, 'x')\nx = R.gen()\nprint((x**4 - 1).factor())\ny = SR.var('y')\nprint(solve(y**2 == 2, y))\n",
+    "test": "tests/test_unit05_sage.py"
+  },
+  "schema": "o002.unit05.symbolic.v1"
+}

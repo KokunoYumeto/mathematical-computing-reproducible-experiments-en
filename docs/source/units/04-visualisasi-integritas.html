@@ -1,0 +1,1456 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.9.37">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>7&nbsp; Visualization with Integrity – Mathematical Computing and Reproducible Experiments</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="../../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../../">
+<link href="../../source/units/05-eksak-simbolik-sage.html" rel="next">
+<link href="../../source/units/03-array-vektorisasi.html" rel="prev">
+<script src="../../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../../site_libs/quarto-html/popper.min.js"></script>
+<script src="../../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-7f8f88aac4f3542376d5c11b86a4c14d.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../../site_libs/bootstrap/bootstrap-fd460e4b8aec9c2402a9e5dfeb0c5f8c.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+
+
+<link rel="stylesheet" href="../../styles.css">
+</head>
+
+<body class="nav-sidebar floating quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../source/units/04-visualisasi-integritas.html"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Visualization with Integrity</span></a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="../../">Mathematical Computing and Reproducible Experiments</a> 
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Introduction</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../source/units/p01-menjalankan-eksperimen-python.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Primer P01 - Running Python Experiments</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../source/units/p02-kontrol-koleksi-fungsi-modul-berkas.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Control Flow, Collections, Functions, Modules, and Files</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../source/units/01-komputasi-bukti.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Computation, Representation, and Proof</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../source/units/02-objek-fungsi.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Objects, Values, and Functions</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../source/units/03-array-vektorisasi.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Arrays, Shapes, and Vectorization</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../source/units/04-visualisasi-integritas.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Visualization with Integrity</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../source/units/05-eksak-simbolik-sage.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Exact and Symbolic Computation</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../source/units/06-titik-mengambang-stabilitas.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Floating-Point Numbers, Error, and Stability</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../source/units/07-rancangan-eksperimen.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Designing Experiments That Can Be Checked</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../source/units/08-pengujian-validasi.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Testing and Validating Computations</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../source/units/09-data-konfigurasi-provenans.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Data, Configuration, and Provenance</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../source/units/10-otomasi-pipa.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Automation and Reproducible Workflows</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../source/units/11-eksperimen-numerik.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Numerical Experiments and Their Prerequisites</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../source/units/12-proyek-akhir.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">A Verifiable Capstone Project</span></span></a>
+  </div>
+</li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul>
+  <li><a href="#sec-o002-u04-objectives" id="toc-sec-o002-u04-objectives" class="nav-link active" data-scroll-target="#sec-o002-u04-objectives"><span class="header-section-number">7.1</span> Learning objectives</a></li>
+  <li><a href="#sec-o002-u04-purpose" id="toc-sec-o002-u04-purpose" class="nav-link" data-scroll-target="#sec-o002-u04-purpose"><span class="header-section-number">7.2</span> A figure begins with a question</a></li>
+  <li><a href="#sec-o002-u04-encoding" id="toc-sec-o002-u04-encoding" class="nav-link" data-scroll-target="#sec-o002-u04-encoding"><span class="header-section-number">7.3</span> Encoding: what means what?</a></li>
+  <li><a href="#sec-o002-u04-progressive-lab" id="toc-sec-o002-u04-progressive-lab" class="nav-link" data-scroll-target="#sec-o002-u04-progressive-lab"><span class="header-section-number">7.4</span> Progressive lab: from <code>fig</code> and <code>ax</code> to a complete graph</a>
+  <ul class="collapse">
+  <li><a href="#sec-o002-u04-progressive-canvas" id="toc-sec-o002-u04-progressive-canvas" class="nav-link" data-scroll-target="#sec-o002-u04-progressive-canvas"><span class="header-section-number">7.4.1</span> Stage 1 - create <code>fig</code> and <code>ax</code></a></li>
+  <li><a href="#sec-o002-u04-progressive-plot" id="toc-sec-o002-u04-progressive-plot" class="nav-link" data-scroll-target="#sec-o002-u04-progressive-plot"><span class="header-section-number">7.4.2</span> Stage 2 - <code>plot</code> for the model</a></li>
+  <li><a href="#sec-o002-u04-progressive-scatter" id="toc-sec-o002-u04-progressive-scatter" class="nav-link" data-scroll-target="#sec-o002-u04-progressive-scatter"><span class="header-section-number">7.4.3</span> Stage 3 - <code>scatter</code> for measurements</a></li>
+  <li><a href="#sec-o002-u04-progressive-errorbar" id="toc-sec-o002-u04-progressive-errorbar" class="nav-link" data-scroll-target="#sec-o002-u04-progressive-errorbar"><span class="header-section-number">7.4.4</span> Stage 4 - <code>errorbar</code> for uncertainty</a></li>
+  <li><a href="#sec-o002-u04-progressive-labels" id="toc-sec-o002-u04-progressive-labels" class="nav-link" data-scroll-target="#sec-o002-u04-progressive-labels"><span class="header-section-number">7.4.5</span> Stage 5 - labels with units and a legend</a></li>
+  <li><a href="#sec-o002-u04-progressive-accessible-save" id="toc-sec-o002-u04-progressive-accessible-save" class="nav-link" data-scroll-target="#sec-o002-u04-progressive-accessible-save"><span class="header-section-number">7.4.6</span> Stage 6 - an accessible description and deterministic saving</a></li>
+  </ul></li>
+  <li><a href="#sec-o002-u04-axes" id="toc-sec-o002-u04-axes" class="nav-link" data-scroll-target="#sec-o002-u04-axes"><span class="header-section-number">7.5</span> Axes, scales, and units</a></li>
+  <li><a href="#sec-o002-u04-aspect" id="toc-sec-o002-u04-aspect" class="nav-link" data-scroll-target="#sec-o002-u04-aspect"><span class="header-section-number">7.6</span> Aspect ratio and slope</a></li>
+  <li><a href="#sec-o002-u04-uncertainty" id="toc-sec-o002-u04-uncertainty" class="nav-link" data-scroll-target="#sec-o002-u04-uncertainty"><span class="header-section-number">7.7</span> Uncertainty is not decoration</a></li>
+  <li><a href="#sec-o002-u04-accessibility" id="toc-sec-o002-u04-accessibility" class="nav-link" data-scroll-target="#sec-o002-u04-accessibility"><span class="header-section-number">7.8</span> Text descriptions and accessibility</a></li>
+  <li><a href="#sec-o002-u04-artifacts" id="toc-sec-o002-u04-artifacts" class="nav-link" data-scroll-target="#sec-o002-u04-artifacts"><span class="header-section-number">7.9</span> Deterministic artifacts</a></li>
+  <li><a href="#sec-o002-u04-proof" id="toc-sec-o002-u04-proof" class="nav-link" data-scroll-target="#sec-o002-u04-proof"><span class="header-section-number">7.10</span> Visual evidence and mathematical proof</a></li>
+  <li><a href="#sec-o002-u04-exercises" id="toc-sec-o002-u04-exercises" class="nav-link" data-scroll-target="#sec-o002-u04-exercises"><span class="header-section-number">7.11</span> Exercises</a>
+  <ul class="collapse">
+  <li><a href="#ex-o002-u04-01" id="toc-ex-o002-u04-01" class="nav-link" data-scroll-target="#ex-o002-u04-01"><span class="header-section-number">7.11.1</span> Exercise 1 - question and encoding</a></li>
+  <li><a href="#ex-o002-u04-02" id="toc-ex-o002-u04-02" class="nav-link" data-scroll-target="#ex-o002-u04-02"><span class="header-section-number">7.11.2</span> Exercise 2 - a truncated axis</a></li>
+  <li><a href="#ex-o002-u04-03" id="toc-ex-o002-u04-03" class="nav-link" data-scroll-target="#ex-o002-u04-03"><span class="header-section-number">7.11.3</span> Exercise 3 - the meaning of error bars</a></li>
+  <li><a href="#ex-o002-u04-04" id="toc-ex-o002-u04-04" class="nav-link" data-scroll-target="#ex-o002-u04-04"><span class="header-section-number">7.11.4</span> Exercise 4 - an accessible description</a></li>
+  <li><a href="#ex-o002-u04-05" id="toc-ex-o002-u04-05" class="nav-link" data-scroll-target="#ex-o002-u04-05"><span class="header-section-number">7.11.5</span> Exercise 5 - figures and proof</a></li>
+  <li><a href="#ex-o002-u04-m01" id="toc-ex-o002-u04-m01" class="nav-link" data-scroll-target="#ex-o002-u04-m01"><span class="header-section-number">7.11.6</span> Mastery exercise - from data to plot to manifest</a></li>
+  </ul></li>
+  <li><a href="#sec-o002-u04-summary" id="toc-sec-o002-u04-summary" class="nav-link" data-scroll-target="#sec-o002-u04-summary"><span class="header-section-number">7.12</span> Summary</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Visualization with Integrity</span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<div id="sec-o002-u04">
+
+</div>
+<section id="sec-o002-u04-objectives" class="level2" data-number="7.1">
+<h2 data-number="7.1" class="anchored" data-anchor-id="sec-o002-u04-objectives"><span class="header-section-number">7.1</span> Learning objectives</h2>
+<p>After completing this unit, you will be able to:</p>
+<ul>
+<li>begin a visualization with a clearly stated question;</li>
+<li>build a graph progressively using <code>fig</code> and <code>ax</code>, followed by <code>plot</code>, <code>scatter</code>, and <code>errorbar</code>;</li>
+<li>map variables to positions, markers, lines, and intervals without hiding their units;</li>
+<li>explain how axis truncation and aspect ratio change the visual impression;</li>
+<li>display uncertainty without assigning it an unspecified statistical meaning;</li>
+<li>provide data, figures, and textual descriptions that can be checked again; and</li>
+<li>distinguish patterns in a figure from general mathematical proof.</li>
+</ul>
+<p>Local prerequisites: Unit 1, Cartesian coordinates, equations of straight lines, ratios, and intervals at the A30 level. This unit does not require calculus.</p>
+</section>
+<section id="sec-o002-u04-purpose" class="level2" data-number="7.2">
+<h2 data-number="7.2" class="anchored" data-anchor-id="sec-o002-u04-purpose"><span class="header-section-number">7.2</span> A figure begins with a question</h2>
+<p>A graph is not decoration added after a calculation is complete. It is a structured argument about data. Before choosing colors or line styles, state the question.</p>
+<p>In this unit, the question is:</p>
+<blockquote class="blockquote">
+<p>Are seven distance measurements consistent with the model <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mo>=</mo><mn>2</mn><mi>t</mi><mo>+</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">d=2t+1</annotation></semantics></math>, if each measurement has an uncertainty of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>±</mi><mn>0.4</mn></mrow><annotation encoding="application/x-tex">\pm 0.4</annotation></semantics></math> meters?</p>
+</blockquote>
+<p>The dataset is deliberately small so that every mark on the graph can be matched to the table.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: right;">Time <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>t</mi><annotation encoding="application/x-tex">t</annotation></semantics></math> (s)</th>
+<th style="text-align: right;">Measured distance <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>d</mi><annotation encoding="application/x-tex">d</annotation></semantics></math> (m)</th>
+<th style="text-align: right;">Uncertainty (m)</th>
+<th style="text-align: right;">Model value (m)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1.0</td>
+<td style="text-align: right;">0.4</td>
+<td style="text-align: right;">1.0</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">3.1</td>
+<td style="text-align: right;">0.4</td>
+<td style="text-align: right;">3.0</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">4.8</td>
+<td style="text-align: right;">0.4</td>
+<td style="text-align: right;">5.0</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">7.2</td>
+<td style="text-align: right;">0.4</td>
+<td style="text-align: right;">7.0</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">9.0</td>
+<td style="text-align: right;">0.4</td>
+<td style="text-align: right;">9.0</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">10.9</td>
+<td style="text-align: right;">0.4</td>
+<td style="text-align: right;">11.0</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">13.1</td>
+<td style="text-align: right;">0.4</td>
+<td style="text-align: right;">13.0</td>
+</tr>
+</tbody>
+</table>
+<p>Because the question compares measurements with a model, the graph must show both. Showing only the model line would remove the measurement evidence; showing only the points would hide the object of comparison.</p>
+</section>
+<section id="sec-o002-u04-encoding" class="level2" data-number="7.3">
+<h2 data-number="7.3" class="anchored" data-anchor-id="sec-o002-u04-encoding"><span class="header-section-number">7.3</span> Encoding: what means what?</h2>
+<p>Every visual element must have a meaning that can be written down without looking at the figure.</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Visual element</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>horizontal position</td>
+<td>time <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>t</mi><annotation encoding="application/x-tex">t</annotation></semantics></math>, in seconds</td>
+</tr>
+<tr class="even">
+<td>vertical position</td>
+<td>distance <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>d</mi><annotation encoding="application/x-tex">d</annotation></semantics></math>, in meters</td>
+</tr>
+<tr class="odd">
+<td>circular points</td>
+<td>measured values</td>
+</tr>
+<tr class="even">
+<td>vertical bars</td>
+<td>measurement intervals <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mo>±</mo><mn>0.4</mn></mrow><annotation encoding="application/x-tex">d\pm0.4</annotation></semantics></math> meters</td>
+</tr>
+<tr class="odd">
+<td>dashed line</td>
+<td>model values <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mo>=</mo><mn>2</mn><mi>t</mi><mo>+</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">d=2t+1</annotation></semantics></math></td>
+</tr>
+</tbody>
+</table>
+<p>Color helps distinguish elements, but it must not be the only encoding. Circular points and a dashed line remain distinguishable in grayscale print or for readers who cannot distinguish particular colors.</p>
+<p>Choose an encoding that fits the question. Position on a scaled axis is useful for comparing quantities. A pie chart is unsuitable here: distances at different times are not parts of a single whole.</p>
+</section>
+<section id="sec-o002-u04-progressive-lab" class="level2" data-number="7.4">
+<h2 data-number="7.4" class="anchored" data-anchor-id="sec-o002-u04-progressive-lab"><span class="header-section-number">7.4</span> Progressive lab: from <code>fig</code> and <code>ax</code> to a complete graph</h2>
+<p>Matplotlib separates the <strong>whole figure</strong> (<code>fig</code>) from the <strong>coordinate region</strong> (<code>ax</code>). <code>fig</code> controls the canvas that will be saved. <code>ax</code> receives the data, scales, labels, and legend. This separation makes each decision visible and testable. The following lab begins with an empty canvas, then adds exactly one layer at each stage.</p>
+<section id="sec-o002-u04-progressive-canvas" class="level3" data-number="7.4.1">
+<h3 data-number="7.4.1" class="anchored" data-anchor-id="sec-o002-u04-progressive-canvas"><span class="header-section-number">7.4.1</span> Stage 1 - create <code>fig</code> and <code>ax</code></h3>
+<div id="lst-o002-u04-progressive-canvas" class="cell listing quarto-float quarto-figure quarto-figure-left anchored" data-execution_count="1">
+<figure class="quarto-float quarto-float-lst figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-lst quarto-uncaptioned" id="lst-o002-u04-progressive-canvas-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Listing&nbsp;7.1
+</figcaption>
+<div aria-describedby="lst-o002-u04-progressive-canvas-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> matplotlib <span class="im">import</span> pyplot <span class="im">as</span> plt</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> source.code.unit04_visualization <span class="im">import</span> ALT_TEXT, OBSERVATIONS</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>fig_u04_lab, ax_u04_lab <span class="op">=</span> plt.subplots(figsize<span class="op">=</span>(<span class="fl">8.0</span>, <span class="fl">4.8</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</figure>
+</div>
+<p>Variable names may differ, but the pattern <code>fig, ax = plt.subplots(...)</code> is worth retaining: someone reading the code can immediately see which object will be saved and which receives the data encoding. The figure size is fixed so that it does not depend on the interactive window size.</p>
+<p>Prepare four data sequences from the table. The lists follow the already validated observation order.</p>
+<div id="lst-o002-u04-progressive-data" class="cell listing quarto-float quarto-figure quarto-figure-left anchored" data-execution_count="2">
+<figure class="quarto-float quarto-float-lst figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-lst quarto-uncaptioned" id="lst-o002-u04-progressive-data-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Listing&nbsp;7.2
+</figcaption>
+<div aria-describedby="lst-o002-u04-progressive-data-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>times_u04 <span class="op">=</span> [observation.time_s <span class="cf">for</span> observation <span class="kw">in</span> OBSERVATIONS]</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>measured_distances_u04 <span class="op">=</span> [</span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>    observation.measured_distance_m <span class="cf">for</span> observation <span class="kw">in</span> OBSERVATIONS</span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>]</span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>uncertainties_u04 <span class="op">=</span> [observation.uncertainty_m <span class="cf">for</span> observation <span class="kw">in</span> OBSERVATIONS]</span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>model_u04 <span class="op">=</span> [observation.model_distance_m <span class="cf">for</span> observation <span class="kw">in</span> OBSERVATIONS]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</figure>
+</div>
+</section>
+<section id="sec-o002-u04-progressive-plot" class="level3" data-number="7.4.2">
+<h3 data-number="7.4.2" class="anchored" data-anchor-id="sec-o002-u04-progressive-plot"><span class="header-section-number">7.4.2</span> Stage 2 - <code>plot</code> for the model</h3>
+<p><code>ax.plot</code> suits model values ordered by time. The dashed line provides a second encoding in addition to color.</p>
+<div id="lst-o002-u04-progressive-plot" class="cell listing quarto-float quarto-figure quarto-figure-left anchored" data-execution_count="3">
+<figure class="quarto-float quarto-float-lst figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-lst quarto-uncaptioned" id="lst-o002-u04-progressive-plot-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Listing&nbsp;7.3
+</figcaption>
+<div aria-describedby="lst-o002-u04-progressive-plot-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>model_line_u04, <span class="op">=</span> ax_u04_lab.plot(</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>    times_u04,</span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>    model_u04,</span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>    color<span class="op">=</span><span class="st">"#D55E00"</span>,</span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>    linestyle<span class="op">=</span><span class="st">"--"</span>,</span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>    linewidth<span class="op">=</span><span class="dv">2</span>,</span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>    label<span class="op">=</span><span class="st">"Model d = 2t + 1"</span>,</span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> model_line_u04.get_linestyle() <span class="op">==</span> <span class="st">"--"</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</figure>
+</div>
+<p>The comma in <code>model_line_u04, = ...</code> unpacks the one-element list of lines returned by <code>plot</code>. At this stage, there are no measurement points or uncertainty bars yet.</p>
+</section>
+<section id="sec-o002-u04-progressive-scatter" class="level3" data-number="7.4.3">
+<h3 data-number="7.4.3" class="anchored" data-anchor-id="sec-o002-u04-progressive-scatter"><span class="header-section-number">7.4.3</span> Stage 3 - <code>scatter</code> for measurements</h3>
+<p><code>ax.scatter</code> adds the seven measurements as separate markers. Their circular shape keeps the series recognizable without color.</p>
+<div id="lst-o002-u04-progressive-scatter" class="cell listing quarto-float quarto-figure quarto-figure-left anchored" data-execution_count="4">
+<figure class="quarto-float quarto-float-lst figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-lst quarto-uncaptioned" id="lst-o002-u04-progressive-scatter-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Listing&nbsp;7.4
+</figcaption>
+<div aria-describedby="lst-o002-u04-progressive-scatter-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>measurement_points_u04 <span class="op">=</span> ax_u04_lab.scatter(</span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>    times_u04,</span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>    measured_distances_u04,</span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>    marker<span class="op">=</span><span class="st">"o"</span>,</span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a>    s<span class="op">=</span><span class="dv">36</span>,</span>
+<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a>    color<span class="op">=</span><span class="st">"#0072B2"</span>,</span>
+<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a>    label<span class="op">=</span><span class="st">"Measurements"</span>,</span>
+<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a>    zorder<span class="op">=</span><span class="dv">3</span>,</span>
+<span id="cb4-9"><a href="#cb4-9" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb4-10"><a href="#cb4-10" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> <span class="bu">len</span>(measurement_points_u04.get_offsets()) <span class="op">==</span> <span class="dv">7</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</figure>
+</div>
+</section>
+<section id="sec-o002-u04-progressive-errorbar" class="level3" data-number="7.4.4">
+<h3 data-number="7.4.4" class="anchored" data-anchor-id="sec-o002-u04-progressive-errorbar"><span class="header-section-number">7.4.4</span> Stage 4 - <code>errorbar</code> for uncertainty</h3>
+<p>The uncertainty bars form a separate layer. <code>fmt="none"</code> prevents <code>errorbar</code> from drawing a second set of points over the <code>scatter</code> output.</p>
+<div id="lst-o002-u04-progressive-errorbar" class="cell listing quarto-float quarto-figure quarto-figure-left anchored" data-execution_count="5">
+<figure class="quarto-float quarto-float-lst figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-lst quarto-uncaptioned" id="lst-o002-u04-progressive-errorbar-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Listing&nbsp;7.5
+</figcaption>
+<div aria-describedby="lst-o002-u04-progressive-errorbar-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>uncertainty_bars_u04 <span class="op">=</span> ax_u04_lab.errorbar(</span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>    times_u04,</span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>    measured_distances_u04,</span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>    yerr<span class="op">=</span>uncertainties_u04,</span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>    fmt<span class="op">=</span><span class="st">"none"</span>,</span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a>    capsize<span class="op">=</span><span class="dv">4</span>,</span>
+<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a>    ecolor<span class="op">=</span><span class="st">"#4D4D4D"</span>,</span>
+<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a>    label<span class="op">=</span><span class="st">"Uncertainty (±0.4 m)"</span>,</span>
+<span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a>    zorder<span class="op">=</span><span class="dv">2</span>,</span>
+<span id="cb5-10"><a href="#cb5-10" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb5-11"><a href="#cb5-11" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> uncertainty_bars_u04.has_yerr</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</figure>
+</div>
+<p>The <code>yerr</code> values specify vertical deviations from each point. Their statistical meaning does not come from the method name; that meaning must still be stated by the measurement procedure.</p>
+</section>
+<section id="sec-o002-u04-progressive-labels" class="level3" data-number="7.4.5">
+<h3 data-number="7.4.5" class="anchored" data-anchor-id="sec-o002-u04-progressive-labels"><span class="header-section-number">7.4.5</span> Stage 5 - labels with units and a legend</h3>
+<p>The data are now visible, but the graph still cannot be interpreted without units, ranges, and an encoding key.</p>
+<div id="lst-o002-u04-progressive-labels" class="cell listing quarto-float quarto-figure quarto-figure-left anchored" data-execution_count="6">
+<figure class="quarto-float quarto-float-lst figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-lst quarto-uncaptioned" id="lst-o002-u04-progressive-labels-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Listing&nbsp;7.6
+</figcaption>
+<div aria-describedby="lst-o002-u04-progressive-labels-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>ax_u04_lab.set_title(<span class="st">"Measured distance and a constant-velocity model"</span>)</span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>ax_u04_lab.set_xlabel(<span class="st">"Time, t (s)"</span>)</span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>ax_u04_lab.set_ylabel(<span class="st">"Distance, d (m)"</span>)</span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a>ax_u04_lab.set_xlim(<span class="dv">0</span>, <span class="fl">6.25</span>)</span>
+<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a>ax_u04_lab.set_ylim(<span class="dv">0</span>, <span class="dv">14</span>)</span>
+<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a>ax_u04_lab.set_xticks(times_u04)</span>
+<span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a>ax_u04_lab.set_yticks(<span class="bu">range</span>(<span class="dv">0</span>, <span class="dv">15</span>, <span class="dv">2</span>))</span>
+<span id="cb6-8"><a href="#cb6-8" aria-hidden="true" tabindex="-1"></a>ax_u04_lab.grid(<span class="va">True</span>, color<span class="op">=</span><span class="st">"#D9D9D9"</span>, linewidth<span class="op">=</span><span class="fl">0.8</span>)</span>
+<span id="cb6-9"><a href="#cb6-9" aria-hidden="true" tabindex="-1"></a>ax_u04_lab.set_axisbelow(<span class="va">True</span>)</span>
+<span id="cb6-10"><a href="#cb6-10" aria-hidden="true" tabindex="-1"></a>legend_u04 <span class="op">=</span> ax_u04_lab.legend(loc<span class="op">=</span><span class="st">"upper left"</span>, frameon<span class="op">=</span><span class="va">True</span>)</span>
+<span id="cb6-11"><a href="#cb6-11" aria-hidden="true" tabindex="-1"></a>fig_u04_lab.subplots_adjust(left<span class="op">=</span><span class="fl">0.11</span>, right<span class="op">=</span><span class="fl">0.97</span>, bottom<span class="op">=</span><span class="fl">0.15</span>, top<span class="op">=</span><span class="fl">0.87</span>)</span>
+<span id="cb6-12"><a href="#cb6-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-13"><a href="#cb6-13" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> <span class="st">"(s)"</span> <span class="kw">in</span> ax_u04_lab.get_xlabel()</span>
+<span id="cb6-14"><a href="#cb6-14" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> <span class="st">"(m)"</span> <span class="kw">in</span> ax_u04_lab.get_ylabel()</span>
+<span id="cb6-15"><a href="#cb6-15" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> <span class="bu">len</span>(legend_u04.get_texts()) <span class="op">==</span> <span class="dv">3</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</figure>
+</div>
+</section>
+<section id="sec-o002-u04-progressive-accessible-save" class="level3" data-number="7.4.6">
+<h3 data-number="7.4.6" class="anchored" data-anchor-id="sec-o002-u04-progressive-accessible-save"><span class="header-section-number">7.4.6</span> Stage 6 - an accessible description and deterministic saving</h3>
+<p>A static figure needs a description that states the question, axes, markers, pattern, and limits of the conclusion. Quarto associates the following description with the lab figure. The same description is available in the <code>ALT_TEXT</code> constant and is written to a text artifact by the Unit 4 script.</p>
+<div id="cell-fig-o002-u04-progressive" class="cell" data-execution_count="7">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>fig_u04_lab</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display" data-execution_count="7">
+<div id="fig-o002-u04-progressive" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Graph of seven distance measurements against time. Blue circular points with uncertainty bars of 0.4 meters follow the orange dashed model line d equals 2t plus 1; all model values lie within the measurement intervals.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-o002-u04-progressive-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="04-visualisasi-integritas_files/figure-html/fig-o002-u04-progressive-output-1.png" alt="Graph of seven distance measurements against time. Blue circular points with uncertainty bars of 0.4 meters follow the orange dashed model line d equals 2t plus 1; all model values lie within the measurement intervals." width="724" height="412" class="figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-o002-u04-progressive-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;7.1: The completed construction after adding the model line, measurement points, uncertainty bars, labels with units, and a legend.
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<p>Calling <code>savefig</code> without fixing the size, metadata, font, and SVG hash salt can produce different bytes. The <code>write_artifacts</code> function fixes all of these, saves the data and description alongside the figure, and binds all three in a SHA-256 manifest. Close the lab canvas when finished so that a long-running process does not accumulate figures in memory.</p>
+<div id="lst-o002-u04-progressive-close" class="cell listing quarto-float quarto-figure quarto-figure-left anchored" data-execution_count="8">
+<figure class="quarto-float quarto-float-lst figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-lst quarto-uncaptioned" id="lst-o002-u04-progressive-close-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Listing&nbsp;7.7
+</figcaption>
+<div aria-describedby="lst-o002-u04-progressive-close-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>plt.close(fig_u04_lab)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</figure>
+</div>
+</section>
+</section>
+<section id="sec-o002-u04-axes" class="level2" data-number="7.5">
+<h2 data-number="7.5" class="anchored" data-anchor-id="sec-o002-u04-axes"><span class="header-section-number">7.5</span> Axes, scales, and units</h2>
+<p>The label <code>Time, t (s)</code> states the variable name, symbol, and unit. The label <code>Distance, d (m)</code> does the same. Numbers without units are insufficient when comparing physical quantities.</p>
+<p>The vertical axis in the Unit 4 figure begins at zero. This choice makes visual height proportional to the stated distance. Starting at zero is not an absolute rule for every line graph, but any truncation must be clearly visible and must not be used to exaggerate differences.</p>
+<p>Suppose two bars represent 98 and 100. With a zero baseline, their height ratio is</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mrow><mn>100</mn><mo>−</mo><mn>0</mn></mrow><mrow><mn>98</mn><mo>−</mo><mn>0</mn></mrow></mfrac><mo>=</mo><mfrac><mn>100</mn><mn>98</mn></mfrac><mo>≈</mo><mn>1.02</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">
+\frac{100-0}{98-0}=\frac{100}{98}\approx 1.02.
+</annotation></semantics></math></p>
+<p>If the baseline is hidden at 97, the ratio becomes</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mrow><mn>100</mn><mo>−</mo><mn>97</mn></mrow><mrow><mn>98</mn><mo>−</mo><mn>97</mn></mrow></mfrac><mo>=</mo><mn>3</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">
+\frac{100-97}{98-97}=3.
+</annotation></semantics></math></p>
+<p>The difference in the data remains 2, but the second bar appears three times as tall as the first. This truncation may be useful for showing small changes, but the baseline and actual values must be stated clearly.</p>
+<p></p>
+</section>
+<section id="sec-o002-u04-aspect" class="level2" data-number="7.6">
+<h2 data-number="7.6" class="anchored" data-anchor-id="sec-o002-u04-aspect"><span class="header-section-number">7.6</span> Aspect ratio and slope</h2>
+<p>The aspect ratio is the ratio of the plot region’s width to its height. A very narrow graph can make the same line look steep; a very wide graph can make it look flat. The model’s mathematical slope remains</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi><mo>=</mo><mfrac><mrow><mi mathvariant="normal">Δ</mi><mi>d</mi></mrow><mrow><mi mathvariant="normal">Δ</mi><mi>t</mi></mrow></mfrac><mo>=</mo><mn>2</mn><mspace width="0.222em"></mspace><mtext mathvariant="normal">m/s</mtext><mo>,</mo></mrow><annotation encoding="application/x-tex">
+m=\frac{\Delta d}{\Delta t}=2\ \text{m/s},
+</annotation></semantics></math></p>
+<p>regardless of the figure’s size on screen. Read the axis values and their units, rather than relying only on the angle in pixels. The unit script fixes the figure size and axis limits explicitly so that the result does not change with the window size.</p>
+</section>
+<section id="sec-o002-u04-uncertainty" class="level2" data-number="7.7">
+<h2 data-number="7.7" class="anchored" data-anchor-id="sec-o002-u04-uncertainty"><span class="header-section-number">7.7</span> Uncertainty is not decoration</h2>
+<p>In this example, the error bars represent measurement tolerance intervals <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">[</mo><mi>d</mi><mo>−</mo><mn>0.4</mn><mo>,</mo><mi>d</mi><mo>+</mo><mn>0.4</mn><mo stretchy="false" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">[d-0.4,d+0.4]</annotation></semantics></math> meters. They are <strong>not</strong> automatically standard deviations, confidence intervals, or the ranges of all possible values. Those meanings are justified only if a measurement procedure or statistical model establishes them.</p>
+<p>All model values lie inside the measurement intervals. A justified statement is, “These data are consistent with the model at the seven times examined.” An overstatement is, “The data prove that the model is always correct.” Other models may also fit the same seven intervals.</p>
+<p>When comparing two series, use the same definition of uncertainty or explain the difference. Bars with different meanings must not be compared as though they were identical.</p>
+</section>
+<section id="sec-o002-u04-accessibility" class="level2" data-number="7.8">
+<h2 data-number="7.8" class="anchored" data-anchor-id="sec-o002-u04-accessibility"><span class="header-section-number">7.8</span> Text descriptions and accessibility</h2>
+<p>Useful alternative text does not merely say “line graph.” It includes:</p>
+<ol type="1">
+<li>the graph’s purpose;</li>
+<li>the variables and their units;</li>
+<li>the encoding of markers and lines;</li>
+<li>the main pattern and important deviations; and</li>
+<li>the limits of the conclusion when the figure is easily misinterpreted.</li>
+</ol>
+<p>The Unit 4 script embeds a title and description in the SVG metadata and writes the same description as <code>unit04-alt.txt</code>. The data remain available as CSV, so readers are not forced to obtain values from visual positions alone.</p>
+<p>The legend, marker shapes, and line styles also repeat the information carried by color. This repetition is not wasteful: it makes the information accessible through more than one cue.</p>
+<p></p>
+</section>
+<section id="sec-o002-u04-artifacts" class="level2" data-number="7.9">
+<h2 data-number="7.9" class="anchored" data-anchor-id="sec-o002-u04-artifacts"><span class="header-section-number">7.9</span> Deterministic artifacts</h2>
+<p>Run from the project root:</p>
+<pre class="text"><code>python source/code/unit04_visualization.py --output-dir output/unit04</code></pre>
+<p>The command produces four files:</p>
+<ul>
+<li><code>unit04-data.csv</code>: tabular data with units in the column names;</li>
+<li><code>unit04-figure.svg</code>: a vector figure with fixed scales and metadata;</li>
+<li><code>unit04-alt.txt</code>: the visual description in plain text; and</li>
+<li><code>unit04-manifest.json</code>: the question, axis policy, encoding meanings, claim limits, and SHA-256 hashes of the other three artifacts.</li>
+</ul>
+<p>The script uses neither the network, the current time, nor random numbers. Data order, number formatting, font, figure size, SVG identifier salt, and metadata are fixed. In the same software environment, two runs must produce the same bytes.</p>
+<p>Deterministic does not mean correct. An error written deterministically is still an error. Hashes help ensure that two people examine the same bytes; tests and reasoning check whether those bytes represent the intended meaning.</p>
+</section>
+<section id="sec-o002-u04-proof" class="level2" data-number="7.10">
+<h2 data-number="7.10" class="anchored" data-anchor-id="sec-o002-u04-proof"><span class="header-section-number">7.10</span> Visual evidence and mathematical proof</h2>
+<p>A figure can reveal patterns, anomalies, and possible counterexamples. It is very useful for framing the next question. However, seven points do not prove an equation for all times.</p>
+<p>If motion is <strong>defined</strong> to have an initial position of 1 meter and a constant velocity of 2 meters per second, then the equation</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>1</mn><mo>+</mo><mn>2</mn><mi>t</mi></mrow><annotation encoding="application/x-tex">
+d(t)=1+2t
+</annotation></semantics></math></p>
+<p>follows from the definition of constant-velocity motion. That is an argument about the model. The graph then checks whether the limited measurements are consistent with the model’s consequences.</p>
+<p>Conversely, an observation whose interval does not contain the model value can provide evidence that the model, uncertainty, data, or implementation needs examination. It does not automatically identify which part is wrong.</p>
+</section>
+<section id="sec-o002-u04-exercises" class="level2" data-number="7.11">
+<h2 data-number="7.11" class="anchored" data-anchor-id="sec-o002-u04-exercises"><span class="header-section-number">7.11</span> Exercises</h2>
+<section id="ex-o002-u04-01" class="level3" data-number="7.11.1">
+<h3 data-number="7.11.1" class="anchored" data-anchor-id="ex-o002-u04-01"><span class="header-section-number">7.11.1</span> Exercise 1 - question and encoding</h3>
+<p>A friend plots the seven measurements but does not show the model line. Identify the missing information and one improvement that does not rely only on color.</p>
+<div class="callout callout-style-default callout-note callout-titled" title="Hint">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-1-contents" aria-controls="callout-1" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Hint
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-1" class="callout-1-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>Return to the main question: which two objects are being compared?</p>
+</div>
+</div>
+</div>
+<div class="callout callout-style-default callout-tip callout-titled" title="Answer and solution">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-2-contents" aria-controls="callout-2" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Answer and solution
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-2" class="callout-2-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>The graph lacks the reference values <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mo>=</mo><mn>2</mn><mi>t</mi><mo>+</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">d=2t+1</annotation></semantics></math>, so readers cannot directly assess whether the measurements are consistent with the model. Add a dashed model line with a legend entry or a direct label. A different line style keeps it distinguishable without relying on color.</p>
+</div>
+</div>
+</div>
+</section>
+<section id="ex-o002-u04-02" class="level3" data-number="7.11.2">
+<h3 data-number="7.11.2" class="anchored" data-anchor-id="ex-o002-u04-02"><span class="header-section-number">7.11.2</span> Exercise 2 - a truncated axis</h3>
+<p>Two values are 98 and 100. Calculate their apparent height ratio for baselines of 0 and 97. Explain why the title “the second value is three times as large” is unjustified.</p>
+<div class="callout callout-style-default callout-note callout-titled" title="Hint">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-3-contents" aria-controls="callout-3" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Hint
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-3" class="callout-3-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>Apparent height is the value minus the baseline; the data magnitude remains the original value.</p>
+</div>
+</div>
+</div>
+<div class="callout callout-style-default callout-tip callout-titled" title="Answer and solution">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-4-contents" aria-controls="callout-4" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Answer and solution
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-4" class="callout-4-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>With a baseline of 0, the ratio is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>100</mn><mi>/</mi><mn>98</mn><mo>≈</mo><mn>1.02</mn></mrow><annotation encoding="application/x-tex">100/98\approx1.02</annotation></semantics></math>. With a baseline of 97, the apparent height ratio is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>100</mn><mo>−</mo><mn>97</mn><mo stretchy="false" form="postfix">)</mo><mi>/</mi><mo stretchy="false" form="prefix">(</mo><mn>98</mn><mo>−</mo><mn>97</mn><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">(100-97)/(98-97)=3</annotation></semantics></math>. However, the second value is only <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>100</mn><mi>/</mi><mn>98</mn></mrow><annotation encoding="application/x-tex">100/98</annotation></semantics></math> times the first, not three times. The number 3 describes the geometry of the truncated figure, not the data ratio.</p>
+</div>
+</div>
+</div>
+</section>
+<section id="ex-o002-u04-03" class="level3" data-number="7.11.3">
+<h3 data-number="7.11.3" class="anchored" data-anchor-id="ex-o002-u04-03"><span class="header-section-number">7.11.3</span> Exercise 3 - the meaning of error bars</h3>
+<p>Are the <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>±</mi><mn>0.4</mn></mrow><annotation encoding="application/x-tex">\pm0.4</annotation></semantics></math> meter bars in this unit 95% confidence intervals? Write a justified statement about these bars.</p>
+<div class="callout callout-style-default callout-note callout-titled" title="Hint">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-5-contents" aria-controls="callout-5" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Hint
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-5" class="callout-5-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>Use only the definition of uncertainty that was actually given.</p>
+</div>
+</div>
+</div>
+<div class="callout callout-style-default callout-tip callout-titled" title="Answer and solution">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-6-contents" aria-controls="callout-6" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Answer and solution
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-6" class="callout-6-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>There is no basis for calling them 95% confidence intervals. The unit defines them only as measurement tolerances from <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mo>−</mo><mn>0.4</mn></mrow><annotation encoding="application/x-tex">d-0.4</annotation></semantics></math> to <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mo>+</mo><mn>0.4</mn></mrow><annotation encoding="application/x-tex">d+0.4</annotation></semantics></math> meters. A justified statement is: at all seven times, the model value lies within the stated tolerance interval.</p>
+</div>
+</div>
+</div>
+</section>
+<section id="ex-o002-u04-04" class="level3" data-number="7.11.4">
+<h3 data-number="7.11.4" class="anchored" data-anchor-id="ex-o002-u04-04"><span class="header-section-number">7.11.4</span> Exercise 4 - an accessible description</h3>
+<p>Write two or three sentences of alternative text for the Unit 4 graph. Do not merely repeat the title.</p>
+<div class="callout callout-style-default callout-note callout-titled" title="Hint">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-7-contents" aria-controls="callout-7" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Hint
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-7" class="callout-7-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>Include the axes, encoding, pattern, uncertainty, and limits of the claim.</p>
+</div>
+</div>
+</div>
+<div class="callout callout-style-default callout-tip callout-titled" title="Answer and solution">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-8-contents" aria-controls="callout-8" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Answer and solution
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-8" class="callout-8-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>Example: “The graph compares measured distance in meters over times 0–6 seconds with the model <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mo>=</mo><mn>2</mn><mi>t</mi><mo>+</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">d=2t+1</annotation></semantics></math>. Circular points and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>±</mi><mn>0.4</mn></mrow><annotation encoding="application/x-tex">\pm0.4</annotation></semantics></math> meter bars represent measurements, while a dashed line represents the model; all model values lie inside the measurement intervals. The agreement of seven points supports consistency for these data, not proof that the model holds for all times.”</p>
+</div>
+</div>
+</div>
+</section>
+<section id="ex-o002-u04-05" class="level3" data-number="7.11.5">
+<h3 data-number="7.11.5" class="anchored" data-anchor-id="ex-o002-u04-05"><span class="header-section-number">7.11.5</span> Exercise 5 - figures and proof</h3>
+<p>A graph shows 1,000 points exactly on the curve <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mo>=</mo><msup><mi>x</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">y=x^2</annotation></semantics></math>. Does this prove that the program always calculates squares correctly? Give one computational step and one mathematical step that strengthen the check.</p>
+<div class="callout callout-style-default callout-note callout-titled" title="Hint">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-9-contents" aria-controls="callout-9" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Hint
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-9" class="callout-9-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>The figure contains only finitely many inputs and has limited visual resolution.</p>
+</div>
+</div>
+</div>
+<div class="callout callout-style-default callout-tip callout-titled" title="Answer and solution">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-10-contents" aria-controls="callout-10" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Answer and solution
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-10" class="callout-10-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>No.&nbsp;A thousand points check only the selected inputs, and small differences may be hidden by the figure’s resolution. Computational step: test boundary values, negative values, and deterministic random inputs by comparing the numerical outputs with exact results. Mathematical step: examine the algorithm’s definition and show that the operations applied to every input really produce <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>⋅</mo><mi>x</mi></mrow><annotation encoding="application/x-tex">x\cdot x</annotation></semantics></math> on the stated domain.</p>
+</div>
+</div>
+</div>
+</section>
+<section id="ex-o002-u04-m01" class="level3" data-number="7.11.6">
+<h3 data-number="7.11.6" class="anchored" data-anchor-id="ex-o002-u04-m01"><span class="header-section-number">7.11.6</span> Mastery exercise - from data to plot to manifest</h3>
+<p>Run <code>write_artifacts</code> in a new directory. Use code to demonstrate that this workflow produces CSV data, a static SVG figure, a text description, and a JSON manifest; that the manifest contains units and an accessible description; and that the hashes of the three artifacts recorded in the manifest match their actual bytes.</p>
+<div class="callout callout-style-default callout-note callout-titled" title="Hint">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-11-contents" aria-controls="callout-11" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Hint
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-11" class="callout-11-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>Use <code>paths = write_artifacts(directory)</code>, read the JSON with <code>json.loads</code>, then calculate <code>hashlib.sha256(paths[key].read_bytes()).hexdigest()</code> for <code>data</code>, <code>figure</code>, and <code>alt_text</code>.</p>
+</div>
+</div>
+</div>
+<div class="callout callout-style-default callout-important callout-titled" title="Self-check">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span>Self-check
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>The following code must finish without an <code>AssertionError</code>. A temporary directory keeps the check from changing release artifacts.</p>
+<div id="chk-o002-u04-m01" class="cell" data-execution_count="9">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> hashlib</span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> json</span>
+<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> pathlib <span class="im">import</span> Path</span>
+<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> tempfile</span>
+<span id="cb10-5"><a href="#cb10-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-6"><a href="#cb10-6" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> source.code.unit04_visualization <span class="im">import</span> ALT_TEXT, write_artifacts</span>
+<span id="cb10-7"><a href="#cb10-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-8"><a href="#cb10-8" aria-hidden="true" tabindex="-1"></a><span class="cf">with</span> tempfile.TemporaryDirectory() <span class="im">as</span> tmp_u04:</span>
+<span id="cb10-9"><a href="#cb10-9" aria-hidden="true" tabindex="-1"></a>    paths_u04 <span class="op">=</span> write_artifacts(Path(tmp_u04))</span>
+<span id="cb10-10"><a href="#cb10-10" aria-hidden="true" tabindex="-1"></a>    manifest_u04 <span class="op">=</span> json.loads(paths_u04[<span class="st">"manifest"</span>].read_text(encoding<span class="op">=</span><span class="st">"utf-8"</span>))</span>
+<span id="cb10-11"><a href="#cb10-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-12"><a href="#cb10-12" aria-hidden="true" tabindex="-1"></a>    <span class="cf">assert</span> <span class="bu">set</span>(paths_u04) <span class="op">==</span> {<span class="st">"data"</span>, <span class="st">"figure"</span>, <span class="st">"alt_text"</span>, <span class="st">"manifest"</span>}</span>
+<span id="cb10-13"><a href="#cb10-13" aria-hidden="true" tabindex="-1"></a>    <span class="cf">assert</span> manifest_u04[<span class="st">"units"</span>] <span class="op">==</span> {</span>
+<span id="cb10-14"><a href="#cb10-14" aria-hidden="true" tabindex="-1"></a>        <span class="st">"distance"</span>: <span class="st">"m"</span>,</span>
+<span id="cb10-15"><a href="#cb10-15" aria-hidden="true" tabindex="-1"></a>        <span class="st">"time"</span>: <span class="st">"s"</span>,</span>
+<span id="cb10-16"><a href="#cb10-16" aria-hidden="true" tabindex="-1"></a>        <span class="st">"uncertainty"</span>: <span class="st">"m"</span>,</span>
+<span id="cb10-17"><a href="#cb10-17" aria-hidden="true" tabindex="-1"></a>    }</span>
+<span id="cb10-18"><a href="#cb10-18" aria-hidden="true" tabindex="-1"></a>    <span class="cf">assert</span> manifest_u04[<span class="st">"accessibility"</span>][<span class="st">"description"</span>] <span class="op">==</span> ALT_TEXT</span>
+<span id="cb10-19"><a href="#cb10-19" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> artifact_key_u04 <span class="kw">in</span> (<span class="st">"data"</span>, <span class="st">"figure"</span>, <span class="st">"alt_text"</span>):</span>
+<span id="cb10-20"><a href="#cb10-20" aria-hidden="true" tabindex="-1"></a>        digest_u04 <span class="op">=</span> hashlib.sha256(</span>
+<span id="cb10-21"><a href="#cb10-21" aria-hidden="true" tabindex="-1"></a>            paths_u04[artifact_key_u04].read_bytes()</span>
+<span id="cb10-22"><a href="#cb10-22" aria-hidden="true" tabindex="-1"></a>        ).hexdigest()</span>
+<span id="cb10-23"><a href="#cb10-23" aria-hidden="true" tabindex="-1"></a>        <span class="cf">assert</span> (</span>
+<span id="cb10-24"><a href="#cb10-24" aria-hidden="true" tabindex="-1"></a>            manifest_u04[<span class="st">"artifacts"</span>][paths_u04[artifact_key_u04].name]</span>
+<span id="cb10-25"><a href="#cb10-25" aria-hidden="true" tabindex="-1"></a>            <span class="op">==</span> digest_u04</span>
+<span id="cb10-26"><a href="#cb10-26" aria-hidden="true" tabindex="-1"></a>        )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</div>
+</div>
+<p></p>
+<div class="callout callout-style-default callout-tip callout-titled" title="Answer and solution">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-13-contents" aria-controls="callout-13" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Answer and solution
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-13" class="callout-13-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<div id="sol-o002-u04-m01" class="cell proof solution" data-execution_count="10">
+<p><span class="proof-title"><em>Solution 7.1</em>. </span></p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> hashlib</span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> json</span>
+<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> pathlib <span class="im">import</span> Path</span>
+<span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> tempfile</span>
+<span id="cb11-5"><a href="#cb11-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-6"><a href="#cb11-6" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> source.code.unit04_visualization <span class="im">import</span> ALT_TEXT, write_artifacts</span>
+<span id="cb11-7"><a href="#cb11-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-8"><a href="#cb11-8" aria-hidden="true" tabindex="-1"></a><span class="cf">with</span> tempfile.TemporaryDirectory() <span class="im">as</span> directory_u04:</span>
+<span id="cb11-9"><a href="#cb11-9" aria-hidden="true" tabindex="-1"></a>    artifacts_u04 <span class="op">=</span> write_artifacts(Path(directory_u04))</span>
+<span id="cb11-10"><a href="#cb11-10" aria-hidden="true" tabindex="-1"></a>    manifest_u04 <span class="op">=</span> json.loads(</span>
+<span id="cb11-11"><a href="#cb11-11" aria-hidden="true" tabindex="-1"></a>        artifacts_u04[<span class="st">"manifest"</span>].read_text(encoding<span class="op">=</span><span class="st">"utf-8"</span>)</span>
+<span id="cb11-12"><a href="#cb11-12" aria-hidden="true" tabindex="-1"></a>    )</span>
+<span id="cb11-13"><a href="#cb11-13" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-14"><a href="#cb11-14" aria-hidden="true" tabindex="-1"></a>    <span class="cf">assert</span> artifacts_u04[<span class="st">"data"</span>].suffix <span class="op">==</span> <span class="st">".csv"</span></span>
+<span id="cb11-15"><a href="#cb11-15" aria-hidden="true" tabindex="-1"></a>    <span class="cf">assert</span> artifacts_u04[<span class="st">"figure"</span>].suffix <span class="op">==</span> <span class="st">".svg"</span></span>
+<span id="cb11-16"><a href="#cb11-16" aria-hidden="true" tabindex="-1"></a>    <span class="cf">assert</span> artifacts_u04[<span class="st">"alt_text"</span>].read_text(encoding<span class="op">=</span><span class="st">"utf-8"</span>).strip() <span class="op">==</span> ALT_TEXT</span>
+<span id="cb11-17"><a href="#cb11-17" aria-hidden="true" tabindex="-1"></a>    <span class="cf">assert</span> manifest_u04[<span class="st">"accessibility"</span>][<span class="st">"svg_metadata"</span>] <span class="kw">is</span> <span class="va">True</span></span>
+<span id="cb11-18"><a href="#cb11-18" aria-hidden="true" tabindex="-1"></a>    <span class="cf">assert</span> manifest_u04[<span class="st">"construction"</span>][<span class="op">-</span><span class="dv">1</span>] <span class="op">==</span> <span class="st">"deterministic_save"</span></span>
+<span id="cb11-19"><a href="#cb11-19" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-20"><a href="#cb11-20" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> artifact_name_u04 <span class="kw">in</span> (<span class="st">"data"</span>, <span class="st">"figure"</span>, <span class="st">"alt_text"</span>):</span>
+<span id="cb11-21"><a href="#cb11-21" aria-hidden="true" tabindex="-1"></a>        byte_u04 <span class="op">=</span> artifacts_u04[artifact_name_u04].read_bytes()</span>
+<span id="cb11-22"><a href="#cb11-22" aria-hidden="true" tabindex="-1"></a>        hash_u04 <span class="op">=</span> hashlib.sha256(byte_u04).hexdigest()</span>
+<span id="cb11-23"><a href="#cb11-23" aria-hidden="true" tabindex="-1"></a>        <span class="cf">assert</span> (</span>
+<span id="cb11-24"><a href="#cb11-24" aria-hidden="true" tabindex="-1"></a>            manifest_u04[<span class="st">"artifacts"</span>][artifacts_u04[artifact_name_u04].name]</span>
+<span id="cb11-25"><a href="#cb11-25" aria-hidden="true" tabindex="-1"></a>            <span class="op">==</span> hash_u04</span>
+<span id="cb11-26"><a href="#cb11-26" aria-hidden="true" tabindex="-1"></a>        )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>CSV preserves values and units, SVG provides static output, alternative text offers a nonvisual route, and the manifest binds the bytes of all three. Matching hashes establish byte identity, not the correctness of the model.</p>
+</div>
+</div>
+</div>
+<p></p>
+</section>
+</section>
+<section id="sec-o002-u04-summary" class="level2" data-number="7.12">
+<h2 data-number="7.12" class="anchored" data-anchor-id="sec-o002-u04-summary"><span class="header-section-number">7.12</span> Summary</h2>
+<ul>
+<li>Visualization begins with a question, not a choice of colors.</li>
+<li>Positions, markers, lines, axes, scales, and units must have explicit meanings.</li>
+<li>Truncated axes and aspect ratios can change the impression without changing the data.</li>
+<li>The meaning of uncertainty must be stated; error bars do not automatically carry a statistical meaning.</li>
+<li>Tabular data, alternative text, figures, and a hash manifest make artifacts checkable through more than one route.</li>
+<li>Progressive construction using <code>fig</code>, <code>ax</code>, <code>plot</code>, <code>scatter</code>, and <code>errorbar</code> makes encoding, units, legends, and saving separately testable.</li>
+<li>Graphs provide limited visual evidence and can reveal anomalies; general proof still requires an argument covering the entire domain.</li>
+</ul>
+
+
+</section>
+
+</main> <!-- /main -->
+<script>
+(function () {
+  "use strict";
+
+  const selectors = "main table.table, main math[display='block']";
+
+  function labelFor(element) {
+    if (element.matches("table")) {
+      const caption = element.querySelector("caption");
+      return caption && caption.textContent.trim()
+        ? `Scrollable table: ${caption.textContent.trim()}`
+        : "Horizontally scrollable table";
+    }
+    return "Horizontally scrollable formula";
+  }
+
+  function wrapperFor(element) {
+    const parent = element.parentElement;
+    if (parent && parent.classList.contains("o002-scroll-region")) {
+      return parent;
+    }
+    const wrapper = document.createElement("div");
+    wrapper.className = "o002-scroll-region";
+    element.before(wrapper);
+    wrapper.append(element);
+    return wrapper;
+  }
+
+  function update(wrapper) {
+    const overflows = wrapper.scrollWidth > wrapper.clientWidth + 1;
+    if (overflows) {
+      wrapper.tabIndex = 0;
+      wrapper.setAttribute("role", "region");
+      wrapper.setAttribute("aria-label", wrapper.dataset.o002Label);
+    } else {
+      wrapper.removeAttribute("tabindex");
+      wrapper.removeAttribute("role");
+      wrapper.removeAttribute("aria-label");
+    }
+  }
+
+  function initialize() {
+    const wrappers = [];
+    document.querySelectorAll(selectors).forEach((element) => {
+      const wrapper = wrapperFor(element);
+      wrapper.dataset.o002Label = labelFor(element);
+      wrappers.push(wrapper);
+    });
+    const refresh = () => wrappers.forEach(update);
+    refresh();
+    window.addEventListener("resize", refresh, { passive: true });
+
+    document
+      .querySelectorAll(".callout-header[data-bs-toggle='collapse']")
+      .forEach((header) => {
+        header.tabIndex = 0;
+        header.setAttribute("role", "button");
+        header.addEventListener("keydown", (event) => {
+          if (event.key !== "Enter" && event.key !== " ") {
+            return;
+          }
+          event.preventDefault();
+          header.click();
+        });
+      });
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", initialize, { once: true });
+  } else {
+    initialize();
+  }
+})();
+</script>
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+<nav class="page-navigation">
+  <div class="nav-page nav-page-previous">
+      <a href="../../source/units/03-array-vektorisasi.html" class="pagination-link" aria-label="Arrays, Shapes, and Vectorization">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Arrays, Shapes, and Vectorization</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="../../source/units/05-eksak-simbolik-sage.html" class="pagination-link" aria-label="Exact and Symbolic Computation">
+        <span class="nav-page-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Exact and Symbolic Computation</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+
+
+
+
+</body></html>

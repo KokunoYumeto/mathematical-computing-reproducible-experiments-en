@@ -1,0 +1,188 @@
+{
+  "code_sources": [
+    {
+      "bytes": 4088,
+      "path": "source/code/primer01_execution.py",
+      "sha256": "c2bd879117a0fc2aa8d01a58a427a0b94fa51153d813c72fb8d276e4d6b95c9b"
+    },
+    {
+      "bytes": 7425,
+      "path": "source/code/primer02_control_files.py",
+      "sha256": "dda9524b76c094191e67f4b8383aca4507a2094776fe1630bc949d8f4b93ca05"
+    },
+    {
+      "bytes": 3278,
+      "path": "source/code/unit01_experiment.py",
+      "sha256": "753b848361e86de084e212484b0f20afac69e3fe4a22b7ccbddd9103d29d5d52"
+    },
+    {
+      "bytes": 2031,
+      "path": "source/code/unit02_objects.py",
+      "sha256": "e83a5779c7b912c1ebce9163850614dafd87082ebcf9cd5464577ece190c51b4"
+    },
+    {
+      "bytes": 5826,
+      "path": "source/code/unit03_arrays.py",
+      "sha256": "cf35094a81d9564e2f539b4bc5ee9ec597dca7daf34be9e3da0de839df1b31e5"
+    },
+    {
+      "bytes": 11367,
+      "path": "source/code/unit04_visualization.py",
+      "sha256": "f10116edee0a6a7836af2d21969bd09efa3718887e0cf43ea0a7b5feccf630ee"
+    },
+    {
+      "bytes": 5689,
+      "path": "source/code/unit05_sage_lab.py",
+      "sha256": "313c192f0516532b2354b843f7ada334e76a69bf4d734ea7b6e90018e1f29af8"
+    },
+    {
+      "bytes": 6945,
+      "path": "source/code/unit05_symbolic.py",
+      "sha256": "03b0101a68b075d41047372482da40229613474651f5aebef1fdea4dca3d54a5"
+    },
+    {
+      "bytes": 16821,
+      "path": "source/code/unit06_floating.py",
+      "sha256": "ddaf3c18dc9570c1838caade1fc43e67d6e6c651634940ea3f6c2b1698be7366"
+    },
+    {
+      "bytes": 12734,
+      "path": "source/code/unit07_experiment_design.py",
+      "sha256": "f46e9c32d87065324852310d2321e0d86d3203c4766cba006e1a07edf703fc2f"
+    },
+    {
+      "bytes": 8009,
+      "path": "source/code/unit08_validation.py",
+      "sha256": "de5a1b65c82e28dc42b8875d1fdeb64474d0b526faf5e1601fd65f68da05ffd5"
+    },
+    {
+      "bytes": 16494,
+      "path": "source/code/unit09_provenance.py",
+      "sha256": "af5af70a48ec7417a539f7cdf3bd2ef469b91658737dd395f2e6632def936550"
+    },
+    {
+      "bytes": 7431,
+      "path": "source/code/unit10_pipeline.py",
+      "sha256": "96b794cd24e548d9a622493ab0f1ed23a9a90879d811878ae7271e3fae9dfc55"
+    },
+    {
+      "bytes": 14946,
+      "path": "source/code/unit11_numerical.py",
+      "sha256": "cd78236d3471f20fcea97f7f7dc08c91e2113702519dc8bddefae7599d170a03"
+    },
+    {
+      "bytes": 11702,
+      "path": "source/code/unit12_capstone.py",
+      "sha256": "e9025e8d4589948f3678fc320bce6ad08e4cd6247908068e77fa966e06b7109f"
+    }
+  ],
+  "errors": 0,
+  "excluded_legacy_tooling_tests": {
+    "test_release_tooling.py": "Tests the inherited Indonesian release tooling, not this English release.",
+    "test_source_qa.py": "Tests the inherited Indonesian source validator; English source QA replaces it."
+  },
+  "exclusions_counted_as_pass": false,
+  "expected_failures": 0,
+  "failures": 0,
+  "included_test_sources": [
+    {
+      "bytes": 5437,
+      "path": "tests/test_english_release_tooling.py",
+      "sha256": "3c4dd74bb18b5b63b4336b3d4372644efbe931c276d44a53840241c53cdca5c6"
+    },
+    {
+      "bytes": 5278,
+      "path": "tests/test_notebook_supplement.py",
+      "sha256": "2ca9d77546a03b192689c47000fab77166efcb6dafc2f707e732a5ff084bf8af"
+    },
+    {
+      "bytes": 7617,
+      "path": "tests/test_primer01.py",
+      "sha256": "58f3ed1880fca5b7ad30f96f47558ed882775ab4d23146e8666100cb476db753"
+    },
+    {
+      "bytes": 24703,
+      "path": "tests/test_primer02.py",
+      "sha256": "4dad2dfcc4d911bc5f9ea72048835a48c5bae5432985f841d57b9c146155ab03"
+    },
+    {
+      "bytes": 2546,
+      "path": "tests/test_unit01.py",
+      "sha256": "73a009a7bb114e5a55b21c491da29a1ccbab35e623c2b6c5219433ffe0adb3ed"
+    },
+    {
+      "bytes": 2002,
+      "path": "tests/test_unit02.py",
+      "sha256": "f57643597a271f285f7bb14ccef93632a662422f21423b59e2831c4d68764f11"
+    },
+    {
+      "bytes": 3531,
+      "path": "tests/test_unit03.py",
+      "sha256": "33c69b6f0e912287a1369c4f7f20d89c9f8c581cdaa8a82185434b2f3dcd8494"
+    },
+    {
+      "bytes": 6870,
+      "path": "tests/test_unit04.py",
+      "sha256": "abd7f0ede86fd7d9c62d72a616a4f74622a959420a3cabd6186e0eba2833da74"
+    },
+    {
+      "bytes": 4356,
+      "path": "tests/test_unit05.py",
+      "sha256": "1d1b167ba6b77673b456ba1c117cfc4ad0ed263cd3b4d7afcbdbf5a18c37fd8f"
+    },
+    {
+      "bytes": 6189,
+      "path": "tests/test_unit05_sage.py",
+      "sha256": "2555968c8f9569d29d3480503dfc3f1d70784e5bc5c2ba850c3ffb93a21b91d3"
+    },
+    {
+      "bytes": 7917,
+      "path": "tests/test_unit06.py",
+      "sha256": "a060d5d929818ff61bb306b050af39b2b5dbd5db7cd0cca407dfb272959b3841"
+    },
+    {
+      "bytes": 6366,
+      "path": "tests/test_unit07.py",
+      "sha256": "1e71d82ae60df097b8b888dc15e28fd3253016b7b6a887c0ae0903dbb9e3306f"
+    },
+    {
+      "bytes": 4002,
+      "path": "tests/test_unit08.py",
+      "sha256": "20fac49aafa94c271b76718adbfbd26089b724f7e63539b1a14c1cc42e9332db"
+    },
+    {
+      "bytes": 8706,
+      "path": "tests/test_unit09.py",
+      "sha256": "b3acacb1297d7d09f26a465a2c7b6148c1ffd52b07821ec1e392ab6259ce8ef7"
+    },
+    {
+      "bytes": 8507,
+      "path": "tests/test_unit10.py",
+      "sha256": "c52deda8340fe243f64c88f347459727dd27a371c495e1f736068c5439a50c65"
+    },
+    {
+      "bytes": 8518,
+      "path": "tests/test_unit11.py",
+      "sha256": "58725c088ab9058d051b4c7aafe9699c377a21a8261e8ecb54af299e39f87ba1"
+    },
+    {
+      "bytes": 10862,
+      "path": "tests/test_unit12.py",
+      "sha256": "1143ecdb5b3de8803811ebc0d1cd263143cc16818606c1b78aa9dabd88c06144"
+    }
+  ],
+  "language": "en",
+  "notebooks": [
+    {
+      "bytes": 4086,
+      "path": "source/notebooks/o002-p01-clean-kernel.ipynb",
+      "sha256": "afefbb4797cfc8b938bb0edfdc6ec5077ea25fe58ac1fd9126b4f35ec4f6f4dd"
+    }
+  ],
+  "python": "3.13.1",
+  "schema": "o002.english.test-qa.v1",
+  "skipped": 0,
+  "successful": true,
+  "tests_run": 154,
+  "unexpected_successes": 0
+}

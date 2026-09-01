@@ -1,0 +1,867 @@
+{
+  "deferred_generated_links": [],
+  "errors": [],
+  "executable_check_count": 15,
+  "exercise_count": 75,
+  "full_solution_count": 75,
+  "generated_links_required": false,
+  "hint_count": 75,
+  "language": "en",
+  "local_links": [
+    {
+      "exists": true,
+      "resolved": "index.qmd",
+      "source": "source/units/p01-menjalankan-eksperimen-python.qmd",
+      "target": "../../index.qmd#sec-o002-setup"
+    },
+    {
+      "exists": true,
+      "resolved": "source/notebooks/o002-p01-clean-kernel.ipynb",
+      "source": "source/units/p01-menjalankan-eksperimen-python.qmd",
+      "target": "../notebooks/o002-p01-clean-kernel.ipynb"
+    },
+    {
+      "exists": true,
+      "resolved": "index.qmd",
+      "source": "source/units/05-eksak-simbolik-sage.qmd",
+      "target": "../../index.qmd#sec-o002-setup"
+    },
+    {
+      "exists": true,
+      "resolved": "environment/python-lock.txt",
+      "source": "index.qmd",
+      "target": "environment/python-lock.txt"
+    },
+    {
+      "exists": true,
+      "resolved": "environment/PYTHON_ENVIRONMENT_RECEIPT.json",
+      "source": "index.qmd",
+      "target": "environment/PYTHON_ENVIRONMENT_RECEIPT.json"
+    },
+    {
+      "exists": true,
+      "resolved": "environment/sage-ubuntu22.04-dpkg-lock.txt",
+      "source": "index.qmd",
+      "target": "environment/sage-ubuntu22.04-dpkg-lock.txt"
+    },
+    {
+      "exists": true,
+      "resolved": "environment/SAGE_ENVIRONMENT_RECEIPT.json",
+      "source": "index.qmd",
+      "target": "environment/SAGE_ENVIRONMENT_RECEIPT.json"
+    },
+    {
+      "exists": true,
+      "resolved": "LICENSE-TEXT.md",
+      "source": "index.qmd",
+      "target": "LICENSE-TEXT.md"
+    },
+    {
+      "exists": true,
+      "resolved": "LICENSE-CODE.md",
+      "source": "index.qmd",
+      "target": "LICENSE-CODE.md"
+    },
+    {
+      "exists": true,
+      "resolved": "THIRD_PARTY.md",
+      "source": "index.qmd",
+      "target": "THIRD_PARTY.md"
+    },
+    {
+      "exists": true,
+      "resolved": "RUNTIME-LICENSES.md",
+      "source": "index.qmd",
+      "target": "RUNTIME-LICENSES.md"
+    }
+  ],
+  "math_expression_count": 271,
+  "math_policy": "Ordered mathematical tokens are invariant apart from whitespace, reported text/textrm prose annotations, Indonesian braced decimal comma to English decimal point, and the two exact Unit 7 grouping localizations listed in the validator. Operatorname/mathrm/texttt and all other formula tokens are protected.",
+  "ordered_id_count": 339,
+  "schema": "o002.english-source-qa.v1",
+  "scope_note": "Source parity does not certify translation accuracy, code execution, rendered accessibility, or publication; those require separate current English receipts.",
+  "source_files": [
+    {
+      "bytes": 1083,
+      "path": "LICENSE-CODE.md",
+      "sha256": "7a3860578c00e71c20019ef26ab76e28be25393a194a28f6c0a4edef59074b57"
+    },
+    {
+      "bytes": 1367,
+      "path": "LICENSE-TEXT.md",
+      "sha256": "74b0e052084912a3613298748f8a31fcefd6e92cf43bbddbd74f30e65a82dd38"
+    },
+    {
+      "bytes": 3119,
+      "path": "_quarto.yml",
+      "sha256": "268549b2cbea3c6c11db8ebddfa77e3b0889571d79c859967018d409f8894120"
+    },
+    {
+      "bytes": 1846,
+      "path": "environment/python-lock.txt",
+      "sha256": "28d1f9a5d2b341628fbc5e182ca523da1cfa33473e5714493f8ca18893c31d9a"
+    },
+    {
+      "bytes": 34181,
+      "path": "environment/sage-ubuntu22.04-dpkg-lock.txt",
+      "sha256": "bbd7f235834660681327b975a816b71aabd6d31946e6c875bf55d06224a5d802"
+    },
+    {
+      "bytes": 8955,
+      "path": "index.qmd",
+      "sha256": "9326fdc82aa3675a981582f3b78576d7a8c6cff38142278f239a21469dada964"
+    },
+    {
+      "bytes": 5659,
+      "path": "scripts/make_notebook_supplement.py",
+      "sha256": "1a64c866ef34eada83b2be96240e19be4c771cc8c82c6b84382297f67b132bf6"
+    },
+    {
+      "bytes": 4088,
+      "path": "source/code/primer01_execution.py",
+      "sha256": "c2bd879117a0fc2aa8d01a58a427a0b94fa51153d813c72fb8d276e4d6b95c9b"
+    },
+    {
+      "bytes": 7425,
+      "path": "source/code/primer02_control_files.py",
+      "sha256": "dda9524b76c094191e67f4b8383aca4507a2094776fe1630bc949d8f4b93ca05"
+    },
+    {
+      "bytes": 3278,
+      "path": "source/code/unit01_experiment.py",
+      "sha256": "753b848361e86de084e212484b0f20afac69e3fe4a22b7ccbddd9103d29d5d52"
+    },
+    {
+      "bytes": 2031,
+      "path": "source/code/unit02_objects.py",
+      "sha256": "e83a5779c7b912c1ebce9163850614dafd87082ebcf9cd5464577ece190c51b4"
+    },
+    {
+      "bytes": 5826,
+      "path": "source/code/unit03_arrays.py",
+      "sha256": "cf35094a81d9564e2f539b4bc5ee9ec597dca7daf34be9e3da0de839df1b31e5"
+    },
+    {
+      "bytes": 11367,
+      "path": "source/code/unit04_visualization.py",
+      "sha256": "f10116edee0a6a7836af2d21969bd09efa3718887e0cf43ea0a7b5feccf630ee"
+    },
+    {
+      "bytes": 5689,
+      "path": "source/code/unit05_sage_lab.py",
+      "sha256": "313c192f0516532b2354b843f7ada334e76a69bf4d734ea7b6e90018e1f29af8"
+    },
+    {
+      "bytes": 6945,
+      "path": "source/code/unit05_symbolic.py",
+      "sha256": "03b0101a68b075d41047372482da40229613474651f5aebef1fdea4dca3d54a5"
+    },
+    {
+      "bytes": 16821,
+      "path": "source/code/unit06_floating.py",
+      "sha256": "ddaf3c18dc9570c1838caade1fc43e67d6e6c651634940ea3f6c2b1698be7366"
+    },
+    {
+      "bytes": 12734,
+      "path": "source/code/unit07_experiment_design.py",
+      "sha256": "f46e9c32d87065324852310d2321e0d86d3203c4766cba006e1a07edf703fc2f"
+    },
+    {
+      "bytes": 8009,
+      "path": "source/code/unit08_validation.py",
+      "sha256": "de5a1b65c82e28dc42b8875d1fdeb64474d0b526faf5e1601fd65f68da05ffd5"
+    },
+    {
+      "bytes": 16494,
+      "path": "source/code/unit09_provenance.py",
+      "sha256": "af5af70a48ec7417a539f7cdf3bd2ef469b91658737dd395f2e6632def936550"
+    },
+    {
+      "bytes": 7431,
+      "path": "source/code/unit10_pipeline.py",
+      "sha256": "96b794cd24e548d9a622493ab0f1ed23a9a90879d811878ae7271e3fae9dfc55"
+    },
+    {
+      "bytes": 14946,
+      "path": "source/code/unit11_numerical.py",
+      "sha256": "cd78236d3471f20fcea97f7f7dc08c91e2113702519dc8bddefae7599d170a03"
+    },
+    {
+      "bytes": 11702,
+      "path": "source/code/unit12_capstone.py",
+      "sha256": "e9025e8d4589948f3678fc320bce6ad08e4cd6247908068e77fa966e06b7109f"
+    },
+    {
+      "bytes": 128,
+      "path": "source/data/unit12-demo/LICENSES/README.md",
+      "sha256": "ca0b993f1582c281cbc3c55e622c8cf48238349cfeac646550524ed07591f9b6"
+    },
+    {
+      "bytes": 159,
+      "path": "source/data/unit12-demo/README.md",
+      "sha256": "4b3b9fe56974b4d67cf1a9300ba22925b80e81e020fa8430f5c6d8d7038a634d"
+    },
+    {
+      "bytes": 1955,
+      "path": "source/data/unit12-demo/RUN_MANIFEST.json",
+      "sha256": "8024afa3ae49ced553db5131dd63c85d690afcdbb9c39bc042f39bcefd0bd038"
+    },
+    {
+      "bytes": 38,
+      "path": "source/data/unit12-demo/environment/python.txt",
+      "sha256": "fc01e3cd24ece4194a504abe98dac5fbafb04ed3d16b8846abf86e9d404d84ca"
+    },
+    {
+      "bytes": 3,
+      "path": "source/data/unit12-demo/inputs/value.txt",
+      "sha256": "084c799cd551dd1d8d5c5f9a5d593b2e931f5e36122ee5c793c1d08a19839cc0"
+    },
+    {
+      "bytes": 3,
+      "path": "source/data/unit12-demo/outputs/result.txt",
+      "sha256": "084c799cd551dd1d8d5c5f9a5d593b2e931f5e36122ee5c793c1d08a19839cc0"
+    },
+    {
+      "bytes": 284,
+      "path": "source/data/unit12-demo/source/run.py",
+      "sha256": "99f820dba0a6c54eaa346f14490a93fd6c4389bb3ce159bdb224e4cdebbb69a7"
+    },
+    {
+      "bytes": 333,
+      "path": "source/data/unit12-demo/tests/test_run.py",
+      "sha256": "a94a1c9a800846fc173e8dffcce9d7a5596d9fac4c8cdabb277854a7efb6780f"
+    },
+    {
+      "bytes": 9124,
+      "path": "source/units/01-komputasi-bukti.qmd",
+      "sha256": "012bffd71ed7d6420bf9ed052e4c0ae9d7e5da97d283b4c132cf5204073b3ffa"
+    },
+    {
+      "bytes": 9293,
+      "path": "source/units/02-objek-fungsi.qmd",
+      "sha256": "7a86e64ef733889582b8a143a14f92946d824d63c4fb186b596095dbf5493521"
+    },
+    {
+      "bytes": 11750,
+      "path": "source/units/03-array-vektorisasi.qmd",
+      "sha256": "b322a22741b2c58489940da61e33d6558856d94620938a67ee89b237d0109a53"
+    },
+    {
+      "bytes": 20927,
+      "path": "source/units/04-visualisasi-integritas.qmd",
+      "sha256": "e7a73021667b397173aa5bdae264b6e57427b837a32c006a651aabcaad09cad6"
+    },
+    {
+      "bytes": 20917,
+      "path": "source/units/05-eksak-simbolik-sage.qmd",
+      "sha256": "d60f022d43afddac2c81bc518a315c5c42f8f2ca88ba72c28be974129a871451"
+    },
+    {
+      "bytes": 21198,
+      "path": "source/units/06-titik-mengambang-stabilitas.qmd",
+      "sha256": "5aeb6114dd54bd3dc7748e400e5f03749c9b2ee45efb61567e4183c4f8c2e586"
+    },
+    {
+      "bytes": 15251,
+      "path": "source/units/07-rancangan-eksperimen.qmd",
+      "sha256": "313493a44740fd508b470c296d776124866c36bcb556ed9b9cf0f527653b32ba"
+    },
+    {
+      "bytes": 13993,
+      "path": "source/units/08-pengujian-validasi.qmd",
+      "sha256": "d8839459c1f27a5b642ff821ed84bc88f09785ff06a98b8a06f17d7abe73ce2c"
+    },
+    {
+      "bytes": 15494,
+      "path": "source/units/09-data-konfigurasi-provenans.qmd",
+      "sha256": "78e2c3d53c8c95c762289accd48a1e02b09212fe389a0b34d5bab61b43cc955b"
+    },
+    {
+      "bytes": 9020,
+      "path": "source/units/10-otomasi-pipa.qmd",
+      "sha256": "f23443a7d4d79c4e38922901e5ef86ffd3031c39273564db02eab742f5a7a852"
+    },
+    {
+      "bytes": 15628,
+      "path": "source/units/11-eksperimen-numerik.qmd",
+      "sha256": "068bd461ca690257df96b42362f649da30c2a6396a149fb69bae33e847113057"
+    },
+    {
+      "bytes": 10349,
+      "path": "source/units/12-proyek-akhir.qmd",
+      "sha256": "2434f04797582661c1b589fbe4f5630d1d6880af70dd00ced7bbdbfdcbcf8c01"
+    },
+    {
+      "bytes": 19838,
+      "path": "source/units/p01-menjalankan-eksperimen-python.qmd",
+      "sha256": "ff0068d64c6eb1aa574c107e0abe5eb0d603bbb01bb50d49069f399aff3266a3"
+    },
+    {
+      "bytes": 25402,
+      "path": "source/units/p02-kontrol-koleksi-fungsi-modul-berkas.qmd",
+      "sha256": "de3f06d0e0d74f31ead90c12452bdda7d246936f9985f3259980aafa95c9acac"
+    },
+    {
+      "bytes": 5278,
+      "path": "tests/test_notebook_supplement.py",
+      "sha256": "2ca9d77546a03b192689c47000fab77166efcb6dafc2f707e732a5ff084bf8af"
+    },
+    {
+      "bytes": 7617,
+      "path": "tests/test_primer01.py",
+      "sha256": "58f3ed1880fca5b7ad30f96f47558ed882775ab4d23146e8666100cb476db753"
+    },
+    {
+      "bytes": 24703,
+      "path": "tests/test_primer02.py",
+      "sha256": "4dad2dfcc4d911bc5f9ea72048835a48c5bae5432985f841d57b9c146155ab03"
+    },
+    {
+      "bytes": 2546,
+      "path": "tests/test_unit01.py",
+      "sha256": "73a009a7bb114e5a55b21c491da29a1ccbab35e623c2b6c5219433ffe0adb3ed"
+    },
+    {
+      "bytes": 2002,
+      "path": "tests/test_unit02.py",
+      "sha256": "f57643597a271f285f7bb14ccef93632a662422f21423b59e2831c4d68764f11"
+    },
+    {
+      "bytes": 3531,
+      "path": "tests/test_unit03.py",
+      "sha256": "33c69b6f0e912287a1369c4f7f20d89c9f8c581cdaa8a82185434b2f3dcd8494"
+    },
+    {
+      "bytes": 6870,
+      "path": "tests/test_unit04.py",
+      "sha256": "abd7f0ede86fd7d9c62d72a616a4f74622a959420a3cabd6186e0eba2833da74"
+    },
+    {
+      "bytes": 4356,
+      "path": "tests/test_unit05.py",
+      "sha256": "1d1b167ba6b77673b456ba1c117cfc4ad0ed263cd3b4d7afcbdbf5a18c37fd8f"
+    },
+    {
+      "bytes": 6189,
+      "path": "tests/test_unit05_sage.py",
+      "sha256": "2555968c8f9569d29d3480503dfc3f1d70784e5bc5c2ba850c3ffb93a21b91d3"
+    },
+    {
+      "bytes": 7917,
+      "path": "tests/test_unit06.py",
+      "sha256": "a060d5d929818ff61bb306b050af39b2b5dbd5db7cd0cca407dfb272959b3841"
+    },
+    {
+      "bytes": 6366,
+      "path": "tests/test_unit07.py",
+      "sha256": "1e71d82ae60df097b8b888dc15e28fd3253016b7b6a887c0ae0903dbb9e3306f"
+    },
+    {
+      "bytes": 4002,
+      "path": "tests/test_unit08.py",
+      "sha256": "20fac49aafa94c271b76718adbfbd26089b724f7e63539b1a14c1cc42e9332db"
+    },
+    {
+      "bytes": 8706,
+      "path": "tests/test_unit09.py",
+      "sha256": "b3acacb1297d7d09f26a465a2c7b6148c1ffd52b07821ec1e392ab6259ce8ef7"
+    },
+    {
+      "bytes": 8507,
+      "path": "tests/test_unit10.py",
+      "sha256": "c52deda8340fe243f64c88f347459727dd27a371c495e1f736068c5439a50c65"
+    },
+    {
+      "bytes": 8518,
+      "path": "tests/test_unit11.py",
+      "sha256": "58725c088ab9058d051b4c7aafe9699c377a21a8261e8ecb54af299e39f87ba1"
+    },
+    {
+      "bytes": 10862,
+      "path": "tests/test_unit12.py",
+      "sha256": "1143ecdb5b3de8803811ebc0d1cd263143cc16818606c1b78aa9dabd88c06144"
+    }
+  ],
+  "source_manifest_sha256": "d11aedb84d16e99fdb9ea0d9964749e748784031042d5fd8dde488c90c7fe87f",
+  "source_witness_catalog": {
+    "bytes": 110511,
+    "path": "00_control/source-witness/id-catalog.json",
+    "sha256": "447a7ae670a8232a08b24db4ab6288df6f0c3b4d46462206b173830fc55c085d"
+  },
+  "successful": true,
+  "unit_count": 14,
+  "units": [
+    {
+      "english": {
+        "bytes": 19838,
+        "sha256": "ff0068d64c6eb1aa574c107e0abe5eb0d603bbb01bb50d49069f399aff3266a3"
+      },
+      "errors": [],
+      "exercise_count": 5,
+      "id": "o002.p01",
+      "localized_math_annotations": [],
+      "math_differences": [],
+      "math_expression_count": 0,
+      "ordered_id_count": 35,
+      "path": "source/units/p01-menjalankan-eksperimen-python.qmd",
+      "source_witness": {
+        "bytes": 19586,
+        "sha256": "fd40c528f3897a0eae3c17befb4ce7127e90314fc6f4c42178dc0a5c70d71ff6"
+      },
+      "successful": true,
+      "support_counts": {
+        "check": 5,
+        "hint": 5,
+        "solution": 5
+      }
+    },
+    {
+      "english": {
+        "bytes": 25402,
+        "sha256": "de3f06d0e0d74f31ead90c12452bdda7d246936f9985f3259980aafa95c9acac"
+      },
+      "errors": [],
+      "exercise_count": 5,
+      "id": "o002.p02",
+      "localized_math_annotations": [],
+      "math_differences": [],
+      "math_expression_count": 0,
+      "ordered_id_count": 35,
+      "path": "source/units/p02-kontrol-koleksi-fungsi-modul-berkas.qmd",
+      "source_witness": {
+        "bytes": 24911,
+        "sha256": "15699a03c1dc9d618650a969fdbc1a58a272a2eeb2c0b83d2304b3b9ac580df7"
+      },
+      "successful": true,
+      "support_counts": {
+        "check": 5,
+        "hint": 5,
+        "solution": 5
+      }
+    },
+    {
+      "english": {
+        "bytes": 9124,
+        "sha256": "012bffd71ed7d6420bf9ed052e4c0ae9d7e5da97d283b4c132cf5204073b3ffa"
+      },
+      "errors": [],
+      "exercise_count": 5,
+      "id": "o002.u01",
+      "localized_math_annotations": [],
+      "math_differences": [],
+      "math_expression_count": 7,
+      "ordered_id_count": 17,
+      "path": "source/units/01-komputasi-bukti.qmd",
+      "source_witness": {
+        "bytes": 9025,
+        "sha256": "351e0e4252df113192d9999af467a6c7e8d27e96f6c532419db4f27310381b6e"
+      },
+      "successful": true,
+      "support_counts": {
+        "check": 0,
+        "hint": 5,
+        "solution": 5
+      }
+    },
+    {
+      "english": {
+        "bytes": 9293,
+        "sha256": "7a86e64ef733889582b8a143a14f92946d824d63c4fb186b596095dbf5493521"
+      },
+      "errors": [],
+      "exercise_count": 5,
+      "id": "o002.u02",
+      "localized_math_annotations": [],
+      "math_differences": [],
+      "math_expression_count": 5,
+      "ordered_id_count": 19,
+      "path": "source/units/02-objek-fungsi.qmd",
+      "source_witness": {
+        "bytes": 9038,
+        "sha256": "0a3fcc84e2b1c430685b6b88ae39e071e3db32cb0de19c6e066b52193c0b99f5"
+      },
+      "successful": true,
+      "support_counts": {
+        "check": 0,
+        "hint": 5,
+        "solution": 5
+      }
+    },
+    {
+      "english": {
+        "bytes": 11750,
+        "sha256": "b322a22741b2c58489940da61e33d6558856d94620938a67ee89b237d0109a53"
+      },
+      "errors": [],
+      "exercise_count": 5,
+      "id": "o002.u03",
+      "localized_math_annotations": [],
+      "math_differences": [],
+      "math_expression_count": 12,
+      "ordered_id_count": 23,
+      "path": "source/units/03-array-vektorisasi.qmd",
+      "source_witness": {
+        "bytes": 11311,
+        "sha256": "cd6ee1f6d826f141dc7fb5008c300adfd068815d87617236b526be537668b2f3"
+      },
+      "successful": true,
+      "support_counts": {
+        "check": 0,
+        "hint": 5,
+        "solution": 5
+      }
+    },
+    {
+      "english": {
+        "bytes": 20927,
+        "sha256": "e7a73021667b397173aa5bdae264b6e57427b837a32c006a651aabcaad09cad6"
+      },
+      "errors": [],
+      "exercise_count": 6,
+      "id": "o002.u04",
+      "localized_math_annotations": [
+        {
+          "english": "\\pm 0.4",
+          "position": 2,
+          "source": "\\pm 0{,}4"
+        },
+        {
+          "english": "d\\pm0.4",
+          "position": 7,
+          "source": "d\\pm0{,}4"
+        },
+        {
+          "english": "\n\\frac{100-0}{98-0}=\\frac{100}{98}\\approx 1.02.\n",
+          "position": 9,
+          "source": "\n\\frac{100-0}{98-0}=\\frac{100}{98}\\approx 1{,}02.\n"
+        },
+        {
+          "english": "[d-0.4,d+0.4]",
+          "position": 12,
+          "source": "[d-0{,}4,d+0{,}4]"
+        },
+        {
+          "english": "100/98\\approx1.02",
+          "position": 15,
+          "source": "100/98\\approx1{,}02"
+        },
+        {
+          "english": "\\pm0.4",
+          "position": 18,
+          "source": "\\pm0{,}4"
+        },
+        {
+          "english": "d-0.4",
+          "position": 19,
+          "source": "d-0{,}4"
+        },
+        {
+          "english": "d+0.4",
+          "position": 20,
+          "source": "d+0{,}4"
+        },
+        {
+          "english": "\\pm0.4",
+          "position": 22,
+          "source": "\\pm0{,}4"
+        }
+      ],
+      "math_differences": [],
+      "math_expression_count": 24,
+      "ordered_id_count": 35,
+      "path": "source/units/04-visualisasi-integritas.qmd",
+      "source_witness": {
+        "bytes": 20401,
+        "sha256": "807f3162cd9e0eddba84b2a02e3d738c66ebb9b3cedb23d4fee891099f6a8ef9"
+      },
+      "successful": true,
+      "support_counts": {
+        "check": 1,
+        "hint": 6,
+        "solution": 6
+      }
+    },
+    {
+      "english": {
+        "bytes": 20917,
+        "sha256": "d60f022d43afddac2c81bc518a315c5c42f8f2ca88ba72c28be974129a871451"
+      },
+      "errors": [],
+      "exercise_count": 7,
+      "id": "o002.u05",
+      "localized_math_annotations": [],
+      "math_differences": [],
+      "math_expression_count": 48,
+      "ordered_id_count": 30,
+      "path": "source/units/05-eksak-simbolik-sage.qmd",
+      "source_witness": {
+        "bytes": 20563,
+        "sha256": "208f9a5658bf7ac97040e10fa313eb4206c30ad3fda31dcdd2dcf6047f662650"
+      },
+      "successful": true,
+      "support_counts": {
+        "check": 2,
+        "hint": 7,
+        "solution": 7
+      }
+    },
+    {
+      "english": {
+        "bytes": 21198,
+        "sha256": "5aeb6114dd54bd3dc7748e400e5f03749c9b2ee45efb61567e4183c4f8c2e586"
+      },
+      "errors": [],
+      "exercise_count": 6,
+      "id": "o002.u06",
+      "localized_math_annotations": [
+        {
+          "english": "x=0.99999999",
+          "position": 42,
+          "source": "x=0{,}99999999"
+        },
+        {
+          "english": "\\widehat y=1.414",
+          "position": 64,
+          "source": "\\widehat y=1{,}414"
+        },
+        {
+          "english": "\\sqrt2\\approx1.41421356",
+          "position": 67,
+          "source": "\\sqrt2\\approx1{,}41421356"
+        },
+        {
+          "english": "1.414^2",
+          "position": 68,
+          "source": "1{,}414^2"
+        },
+        {
+          "english": "|1.414-1.41421356|=0.00021356",
+          "position": 69,
+          "source": "|1{,}414-1{,}41421356|=0{,}00021356"
+        },
+        {
+          "english": "1.414^2=1.999396",
+          "position": 70,
+          "source": "1{,}414^2=1{,}999396"
+        },
+        {
+          "english": "\n\\frac{|1.999396-2|}{2}=0.000302.\n",
+          "position": 71,
+          "source": "\n\\frac{|1{,}999396-2|}{2}=0{,}000302.\n"
+        },
+        {
+          "english": "0.5+10^{-12}",
+          "position": 78,
+          "source": "0{,}5+10^{-12}"
+        }
+      ],
+      "math_differences": [],
+      "math_expression_count": 87,
+      "ordered_id_count": 29,
+      "path": "source/units/06-titik-mengambang-stabilitas.qmd",
+      "source_witness": {
+        "bytes": 20876,
+        "sha256": "a25fd6ee65179411e47206cbb0eb0e746f082bb3b4ac02c6fa3afdf9886e3413"
+      },
+      "successful": true,
+      "support_counts": {
+        "check": 1,
+        "hint": 6,
+        "solution": 6
+      }
+    },
+    {
+      "english": {
+        "bytes": 15251,
+        "sha256": "313493a44740fd508b470c296d776124866c36bcb556ed9b9cf0f527653b32ba"
+      },
+      "errors": [],
+      "exercise_count": 5,
+      "id": "o002.u07",
+      "localized_math_annotations": [
+        {
+          "english": "\n\\text{score}\\ge k.\n",
+          "position": 2,
+          "source": "\n\\text{skor}\\ge k.\n"
+        },
+        {
+          "english": "20\\times200=4{,}000",
+          "position": 7,
+          "source": "20\\times200=4.000"
+        },
+        {
+          "english": "12\\times250=3{,}000",
+          "position": 8,
+          "source": "12\\times250=3.000"
+        },
+        {
+          "english": "\n\\frac{2355}{3000}-\\frac{2204}{3000}\n=\\frac{151}{3000}\n\\approx0.0503.\n",
+          "position": 9,
+          "source": "\n\\frac{2355}{3000}-\\frac{2204}{3000}\n=\\frac{151}{3000}\n\\approx0{,}0503.\n"
+        },
+        {
+          "english": "(2355-2204)/3000=151/3000\\approx0.0503",
+          "position": 10,
+          "source": "(2355-2204)/3000=151/3000\\approx0{,}0503"
+        }
+      ],
+      "math_differences": [],
+      "math_expression_count": 10,
+      "ordered_id_count": 19,
+      "path": "source/units/07-rancangan-eksperimen.qmd",
+      "source_witness": {
+        "bytes": 14625,
+        "sha256": "2ae8fb3a3224c8a53f3dc43c90fa78696a02637a058c52c76879d2a4b599cdf9"
+      },
+      "successful": true,
+      "support_counts": {
+        "check": 0,
+        "hint": 5,
+        "solution": 5
+      }
+    },
+    {
+      "english": {
+        "bytes": 13993,
+        "sha256": "d8839459c1f27a5b642ff821ed84bc88f09785ff06a98b8a06f17d7abe73ce2c"
+      },
+      "errors": [],
+      "exercise_count": 5,
+      "id": "o002.u08",
+      "localized_math_annotations": [],
+      "math_differences": [],
+      "math_expression_count": 32,
+      "ordered_id_count": 22,
+      "path": "source/units/08-pengujian-validasi.qmd",
+      "source_witness": {
+        "bytes": 13716,
+        "sha256": "1b77c2c5c5e728314bff37eb1baee51fb21e0fc052426df7e6b1db3191a3b905"
+      },
+      "successful": true,
+      "support_counts": {
+        "check": 0,
+        "hint": 5,
+        "solution": 5
+      }
+    },
+    {
+      "english": {
+        "bytes": 15494,
+        "sha256": "78e2c3d53c8c95c762289accd48a1e02b09212fe389a0b34d5bab61b43cc955b"
+      },
+      "errors": [],
+      "exercise_count": 5,
+      "id": "o002.u09",
+      "localized_math_annotations": [
+        {
+          "english": "\nr=\\frac{\\text{mass in grams}}{\\text{length in centimeters}},\n",
+          "position": 1,
+          "source": "\nr=\\frac{\\text{massa dalam gram}}{\\text{panjang dalam sentimeter}},\n"
+        }
+      ],
+      "math_differences": [],
+      "math_expression_count": 1,
+      "ordered_id_count": 19,
+      "path": "source/units/09-data-konfigurasi-provenans.qmd",
+      "source_witness": {
+        "bytes": 15119,
+        "sha256": "a715952b568f5943062f24629509210597c64a95c61acdd9801180fd9676bff9"
+      },
+      "successful": true,
+      "support_counts": {
+        "check": 0,
+        "hint": 5,
+        "solution": 5
+      }
+    },
+    {
+      "english": {
+        "bytes": 9020,
+        "sha256": "f23443a7d4d79c4e38922901e5ef86ffd3031c39273564db02eab742f5a7a852"
+      },
+      "errors": [],
+      "exercise_count": 5,
+      "id": "o002.u10",
+      "localized_math_annotations": [],
+      "math_differences": [],
+      "math_expression_count": 0,
+      "ordered_id_count": 16,
+      "path": "source/units/10-otomasi-pipa.qmd",
+      "source_witness": {
+        "bytes": 8854,
+        "sha256": "5966c3c19b7ddcf34d8451a34cfe59b78f73681688b82f1dfa976d3530278acb"
+      },
+      "successful": true,
+      "support_counts": {
+        "check": 0,
+        "hint": 5,
+        "solution": 5
+      }
+    },
+    {
+      "english": {
+        "bytes": 15628,
+        "sha256": "068bd461ca690257df96b42362f649da30c2a6396a149fb69bae33e847113057"
+      },
+      "errors": [],
+      "exercise_count": 6,
+      "id": "o002.u11",
+      "localized_math_annotations": [
+        {
+          "english": "h=0.1",
+          "position": 43,
+          "source": "h=0{,}1"
+        },
+        {
+          "english": "h=0.05",
+          "position": 44,
+          "source": "h=0{,}05"
+        },
+        {
+          "english": "e\\approx2.7183",
+          "position": 45,
+          "source": "e\\approx2{,}7183"
+        }
+      ],
+      "math_differences": [],
+      "math_expression_count": 45,
+      "ordered_id_count": 25,
+      "path": "source/units/11-eksperimen-numerik.qmd",
+      "source_witness": {
+        "bytes": 14862,
+        "sha256": "fd75e5b1f363beea59f284c47cca4734001e102f15ce5b3bbdf582b00a006449"
+      },
+      "successful": true,
+      "support_counts": {
+        "check": 1,
+        "hint": 6,
+        "solution": 6
+      }
+    },
+    {
+      "english": {
+        "bytes": 10349,
+        "sha256": "2434f04797582661c1b589fbe4f5630d1d6880af70dd00ced7bbdbfdcbcf8c01"
+      },
+      "errors": [],
+      "exercise_count": 5,
+      "id": "o002.u12",
+      "localized_math_annotations": [],
+      "math_differences": [],
+      "math_expression_count": 0,
+      "ordered_id_count": 15,
+      "path": "source/units/12-proyek-akhir.qmd",
+      "source_witness": {
+        "bytes": 9910,
+        "sha256": "545157aedcb00cac424aa8b0ef1d0c3bc4c490e5b99bb9ded1f514bb87b51537"
+      },
+      "successful": true,
+      "support_counts": {
+        "check": 0,
+        "hint": 5,
+        "solution": 5
+      }
+    }
+  ],
+  "warnings": []
+}

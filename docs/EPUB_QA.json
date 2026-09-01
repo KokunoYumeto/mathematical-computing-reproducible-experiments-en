@@ -1,0 +1,32 @@
+{
+  "author": "O002 project contributors",
+  "checks": {
+    "english_metadata": true,
+    "image_alternatives": true,
+    "local_links_and_fragments": true,
+    "manifest_spine_closure": true,
+    "mathml_present_and_declared": true,
+    "offline_resources": true,
+    "unique_ids": true,
+    "zip_integrity": true
+  },
+  "counts": {
+    "embedded_runtime_resources": 85,
+    "images": 1,
+    "local_runtime_references": 1,
+    "manifest_items": 20,
+    "mathml_elements": 272,
+    "members": 24,
+    "spine_documents": 17,
+    "xhtml_documents": 17
+  },
+  "epub": {
+    "bytes": 295164,
+    "path": "output/Mathematical-Computing-and-Reproducible-Experiments.epub",
+    "sha256": "ed1f8b3e93e56313f27f03f93d1941e39a5485af9975d26f53deef454285e0d8"
+  },
+  "language": "en",
+  "schema": "o002.english.epub-qa.v1",
+  "successful": true,
+  "title": "Mathematical Computing and Reproducible Experiments"
+}

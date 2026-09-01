@@ -1,0 +1,114 @@
+{
+  "accessibility": {
+    "browser_keyboard_geometry_verified": true,
+    "epub_mathml": true,
+    "html_mathml": true,
+    "pdf_visual_verified": true,
+    "tagged_pdf_claim": false
+  },
+  "backend": {
+    "final_registry_binding": "The final receipt-bearing registry is populated after this receipt and is bound by the release manifest; it is not claimed byte-identical to the rendered candidate registry.",
+    "hash_cycle_avoided": true,
+    "language": "en",
+    "path": "backend/catalog.json",
+    "render_input_binding": "The two clean-build source manifests bind the exact candidate registry used by the renderer."
+  },
+  "dependencies": {
+    "PYTHON_ENVIRONMENT_QA": {
+      "bytes": 17312,
+      "path": "output/PYTHON_ENVIRONMENT_QA.json",
+      "sha256": "d40764b3cc7d77ebfd2c92d65261c372a8f940bbb59b16125df24c6e9ce2627e"
+    },
+    "RENDER_LOG_QA": {
+      "bytes": 569,
+      "path": "output/RENDER_LOG_QA.json",
+      "sha256": "0fb3df9e3cb26391f7f64adedfe94db4455b60c2852ea0b696cf3d5080ee00d5"
+    },
+    "SAGE_ENVIRONMENT_QA": {
+      "bytes": 656,
+      "path": "output/SAGE_ENVIRONMENT_QA.json",
+      "sha256": "977beeaa2c1b1647f7b45427856b939005f3c9fba93839fdc854d8bc866eeb87"
+    },
+    "SAGE_LAB_QA": {
+      "bytes": 1219,
+      "path": "output/SAGE_LAB_QA.json",
+      "sha256": "e7ae260bc2f59048574d19a9539c76389b0e57a4a200d76e5f872c4fff19e478"
+    },
+    "SOURCE_QA": {
+      "bytes": 26211,
+      "path": "output/SOURCE_QA.json",
+      "sha256": "596dc1d1d26f16100048e4a5b393d616c3aee141746cfabe2561fe933e8872aa"
+    },
+    "TEST_QA": {
+      "bytes": 5967,
+      "path": "output/TEST_QA.json",
+      "sha256": "23953dc9c6726c770ace68e4b66a77443cf7fb236a236d500cf2d9a50723f56f"
+    },
+    "TOOLCHAIN_QA": {
+      "bytes": 964,
+      "path": "output/TOOLCHAIN_QA.json",
+      "sha256": "0e6011ac0cfc6db1e2dc6b5297cf044e8953d544013de134fc9b997a8e27e637"
+    }
+  },
+  "edition_complete": true,
+  "epub": {
+    "bytes": 902,
+    "path": "output/EPUB_QA.json",
+    "sha256": "d13c71ba002d3551d3926126a7a3cd05ca4c7f7ae6f6004ae87865f0fe7af881"
+  },
+  "final_evidence": {
+    "ENGLISH_BUILD_DETERMINISM_QA.json": {
+      "bytes": 1082,
+      "path": "00_control/ENGLISH_BUILD_DETERMINISM_QA.json",
+      "sha256": "3ed0d1ac24d2e764c0725f4af06c8bef8df0a029a813192fce88220eb71db2b3"
+    },
+    "ENGLISH_BUILD_PAIR_EXECUTION.json": {
+      "bytes": 1578,
+      "path": "00_control/ENGLISH_BUILD_PAIR_EXECUTION.json",
+      "sha256": "21e9a853e6df8f2834832709669e691c251a0bcaae35a250aec5a0a617f21505"
+    },
+    "ENGLISH_HTML_BROWSER_QA.json": {
+      "bytes": 39181,
+      "path": "00_control/ENGLISH_HTML_BROWSER_QA.json",
+      "sha256": "3fa1e4733965b4d0ac3c1cd475d6cd9ad4bc98e12b6251a619d7ef100235f6a6"
+    },
+    "ENGLISH_PDF_VISUAL_QA.json": {
+      "bytes": 81914,
+      "path": "00_control/ENGLISH_PDF_VISUAL_QA.json",
+      "sha256": "33362ab8c22549d3f7bdfdaa5fb932d1bdd002b036bd7a0bc38c95109c424971"
+    },
+    "ENGLISH_TEX_MUTEX_ACQUISITION.json": {
+      "bytes": 315,
+      "path": "00_control/ENGLISH_TEX_MUTEX_ACQUISITION.json",
+      "sha256": "301c6a217e61bdd7c754dbda86092552e9ddf865ae135704a8e16ce15335ac3c"
+    }
+  },
+  "html": {
+    "bytes": 6653,
+    "path": "output/HTML_STATIC_QA.json",
+    "sha256": "cab60dcc18b6ce75a27008f7b1bbe83c52c7443e3970d0af919adade254eb723"
+  },
+  "language": "en",
+  "mode": "final",
+  "reader_files": [
+    {
+      "bytes": 40293,
+      "path": "output/index.html",
+      "sha256": "2949e3e489008999193f6c396e78a79771e98a1cee3b3c7232abbd076f21dff8"
+    },
+    {
+      "bytes": 774069,
+      "path": "output/Mathematical-Computing-and-Reproducible-Experiments.pdf",
+      "sha256": "12aedcef4d00df81f4d269ac14eb7fc545fbfc057572b6942f15303506e604b2"
+    },
+    {
+      "bytes": 295164,
+      "path": "output/Mathematical-Computing-and-Reproducible-Experiments.epub",
+      "sha256": "ed1f8b3e93e56313f27f03f93d1941e39a5485af9975d26f53deef454285e0d8"
+    }
+  ],
+  "remaining_final_gates": [],
+  "schema": "o002.english.build-qa.v1",
+  "successful": true,
+  "version": "2026.08.31.en1"
+}

@@ -1,0 +1,41 @@
+{
+  "accessibility": {
+    "data_table": "unit04-data.csv",
+    "description": "A line-and-scatter plot of seven observations at times 0 through 6 seconds. The horizontal axis shows time in seconds and the vertical axis shows distance in meters; both start at zero. Circular markers show measured distances of 1.0, 3.1, 4.8, 7.2, 9.0, 10.9, and 13.1 meters, each with an uncertainty bar of plus or minus 0.4 meters. A dashed line shows the model d equals 2t plus 1; every model value lies within the corresponding observation's uncertainty interval.",
+    "description_file": "unit04-alt.txt",
+    "svg_metadata": true
+  },
+  "all_model_values_within_uncertainty": true,
+  "artifacts": {
+    "unit04-alt.txt": "5fd0e601f36b560c761da67fd9320f6b2fae6c8ee24b29304692b0aba4830549",
+    "unit04-data.csv": "f510ee30b5adc1cf470f75c2552ea8254a4513a107e3506dc4ad8c033c6f03be",
+    "unit04-figure.svg": "b0df53783787b8f27c77d144f287b2f37dbb07f426fba2746b0a1e0959d8409b"
+  },
+  "axis_policy": {
+    "x_starts_at_zero": true,
+    "y_starts_at_zero": true
+  },
+  "claim_limit": "The plot shows consistency across seven observations; it does not prove the model for all times.",
+  "construction": [
+    "figure_axes",
+    "plot_model",
+    "scatter_measurements",
+    "errorbar_uncertainty",
+    "labels_with_units",
+    "legend",
+    "accessible_description",
+    "deterministic_save"
+  ],
+  "encoding": {
+    "measurement": "circular markers",
+    "model": "dashed line",
+    "uncertainty": "vertical error bars"
+  },
+  "question": "Are the measurements consistent with the model d = 2t + 1?",
+  "schema": "o002.unit04.visualization.v1",
+  "units": {
+    "distance": "m",
+    "time": "s",
+    "uncertainty": "m"
+  }
+}

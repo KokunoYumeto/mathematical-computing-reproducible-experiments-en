@@ -1,0 +1,70 @@
+{
+  "artifacts_checked": [
+    {
+      "bytes": 159,
+      "path": "README.md",
+      "sha256": "4b3b9fe56974b4d67cf1a9300ba22925b80e81e020fa8430f5c6d8d7038a634d"
+    },
+    {
+      "bytes": 128,
+      "path": "LICENSES/README.md",
+      "sha256": "ca0b993f1582c281cbc3c55e622c8cf48238349cfeac646550524ed07591f9b6"
+    },
+    {
+      "bytes": 38,
+      "path": "environment/python.txt",
+      "sha256": "fc01e3cd24ece4194a504abe98dac5fbafb04ed3d16b8846abf86e9d404d84ca"
+    },
+    {
+      "bytes": 284,
+      "path": "source/run.py",
+      "sha256": "99f820dba0a6c54eaa346f14490a93fd6c4389bb3ce159bdb224e4cdebbb69a7"
+    },
+    {
+      "bytes": 333,
+      "path": "tests/test_run.py",
+      "sha256": "a94a1c9a800846fc173e8dffcce9d7a5596d9fac4c8cdabb277854a7efb6780f"
+    },
+    {
+      "bytes": 3,
+      "path": "inputs/value.txt",
+      "sha256": "084c799cd551dd1d8d5c5f9a5d593b2e931f5e36122ee5c793c1d08a19839cc0"
+    },
+    {
+      "bytes": 3,
+      "path": "outputs/result.txt",
+      "sha256": "084c799cd551dd1d8d5c5f9a5d593b2e931f5e36122ee5c793c1d08a19839cc0"
+    }
+  ],
+  "claim_evidence_bindings": [
+    {
+      "claim_id": "claim-o002-demo-001",
+      "evidence_path": "outputs/result.txt",
+      "evidence_sha256": "084c799cd551dd1d8d5c5f9a5d593b2e931f5e36122ee5c793c1d08a19839cc0"
+    }
+  ],
+  "claims_checked": 1,
+  "command": [
+    "python",
+    "source/run.py",
+    "inputs/value.txt",
+    "outputs/result.txt"
+  ],
+  "environment": {
+    "dependencies": [],
+    "runtime": "Python",
+    "runtime_version": "3.13.1"
+  },
+  "inputs_checked": [
+    "inputs/value.txt"
+  ],
+  "manifest_schema": "o002.run-manifest.v1",
+  "outputs_checked": [
+    "outputs/result.txt"
+  ],
+  "parameters": {
+    "operation": "identity-integer"
+  },
+  "schema": "o002.unit12-verification.v1",
+  "verified": true
+}

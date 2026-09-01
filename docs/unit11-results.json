@@ -1,0 +1,200 @@
+{
+  "bisection": {
+    "function": {
+      "expression": "x*x - 2.0",
+      "id": "square_minus_two"
+    },
+    "initial_interval": [
+      1.0,
+      2.0
+    ],
+    "iterations": 40,
+    "left": 1.4142135623724243,
+    "max_iterations": 10000,
+    "midpoint": 1.414213562372879,
+    "reference_root": {
+      "decimal": "1.4142135623730951",
+      "expression": "sqrt(2)",
+      "kind": "exact positive root"
+    },
+    "right": 1.4142135623733338,
+    "width": 9.094947017729282e-13,
+    "width_tolerance": 1e-12
+  },
+  "bisection_scipy_comparison": {
+    "endpoint_values": [
+      -1.0,
+      2.0
+    ],
+    "initial_bracket": [
+      1.0,
+      2.0
+    ],
+    "max_iterations": 10000,
+    "method": "bisect",
+    "original": {
+      "iterations": 40,
+      "left": 1.4142135623724243,
+      "midpoint": 1.414213562372879,
+      "right": 1.4142135623733338,
+      "width": 9.094947017729282e-13
+    },
+    "proof_boundary": "Agreement between two implementations on this interval is computational evidence. Continuity and the guarantee that a root exists follow from assumptions and theorems, not from SciPy or the digits in the result.",
+    "scipy": {
+      "converged": true,
+      "flag": "converged",
+      "function_calls": 42,
+      "iterations": 40,
+      "root": 1.4142135623724243
+    },
+    "scipy_version": "1.15.2",
+    "tolerances": {
+      "original_width_tolerance": 1e-12,
+      "scipy_rtol": 8.881784197001252e-16,
+      "scipy_xtol": 1e-12,
+      "semantics": {
+        "original": "bound on the final interval width",
+        "scipy": "absolute and relative root-closeness criterion"
+      }
+    },
+    "verification": {
+      "absolute_root_difference": 4.547473508864641e-13,
+      "agreement_tolerance": 1.5012560739669465e-12,
+      "original_absolute_residual": 6.108447081487611e-13,
+      "roots_agree": true,
+      "roots_inside_initial_bracket": true,
+      "scipy_absolute_residual": 1.8969270598745425e-12,
+      "strict_sign_change": true
+    }
+  },
+  "curriculum_routes": {
+    "b80_a30_core": [
+      "bisection",
+      "bisection_scipy_comparison",
+      "error_sources"
+    ],
+    "deferred_extensions_not_b80_core": {
+      "B30": [
+        "quadrature_x_squared"
+      ],
+      "B40": [
+        "linear_system"
+      ],
+      "B70": [
+        "euler_y_prime_y"
+      ]
+    }
+  },
+  "euler_parameters": {
+    "derivative": {
+      "expression": "y",
+      "id": "identity_derivative"
+    },
+    "initial_time": 0.0,
+    "initial_value": 1.0,
+    "reference_solution": {
+      "expression": "exp(t)",
+      "value_at_target": "2.718281828459045"
+    },
+    "step_rule": "(target_time - initial_time) / steps",
+    "steps_grid": [
+      10,
+      20,
+      40
+    ],
+    "target_time": 1.0
+  },
+  "euler_y_prime_y": [
+    {
+      "absolute_error": 0.124539368359045,
+      "step": 0.1,
+      "steps": 10,
+      "value": 2.5937424601
+    },
+    {
+      "absolute_error": 0.06498412331462378,
+      "step": 0.05,
+      "steps": 20,
+      "value": 2.6532977051444213
+    },
+    {
+      "absolute_error": 0.03321799006907167,
+      "step": 0.025,
+      "steps": 40,
+      "value": 2.6850638383899734
+    }
+  ],
+  "linear_system": {
+    "exact_solution": [
+      "8/3",
+      "5/3"
+    ],
+    "floating_solution": [
+      2.6666666666666665,
+      1.6666666666666667
+    ],
+    "matrix": [
+      [
+        2,
+        1
+      ],
+      [
+        1,
+        -1
+      ]
+    ],
+    "residual": [
+      0.0,
+      2.220446049250313e-16
+    ],
+    "right_hand_side": [
+      7,
+      1
+    ]
+  },
+  "proof_boundary": "experiments check cases; general guarantees require the method's theorem",
+  "quadrature_parameters": {
+    "bounds": [
+      0.0,
+      1.0
+    ],
+    "function": {
+      "expression": "x*x",
+      "id": "square"
+    },
+    "interval_grid": [
+      4,
+      8,
+      16,
+      32
+    ],
+    "reference_integral": {
+      "decimal": 0.3333333333333333,
+      "fraction": "1/3",
+      "kind": "exact value"
+    }
+  },
+  "quadrature_x_squared": [
+    {
+      "absolute_error": 0.010416666666666685,
+      "intervals": 4,
+      "value": 0.34375
+    },
+    {
+      "absolute_error": 0.002604166666666685,
+      "intervals": 8,
+      "value": 0.3359375
+    },
+    {
+      "absolute_error": 0.0006510416666666852,
+      "intervals": 16,
+      "value": 0.333984375
+    },
+    {
+      "absolute_error": 0.00016276041666668517,
+      "intervals": 32,
+      "value": 0.33349609375
+    }
+  ],
+  "schema": "o002.unit11-results.v1"
+}

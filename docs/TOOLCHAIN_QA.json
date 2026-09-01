@@ -1,0 +1,34 @@
+{
+  "edition_version": "2026.08.31.en1",
+  "expected": {
+    "luahbtex": "1.25.7",
+    "miktex": "26.5",
+    "python": "3.13.1",
+    "python_implementation": "CPython",
+    "quarto": "1.9.37",
+    "quarto_pandoc": "3.8.3"
+  },
+  "language": "en",
+  "luahbtex": "1.25.7",
+  "matches_expected": true,
+  "miktex": "26.5",
+  "python": "3.13.1",
+  "python_implementation": "CPython",
+  "quarto": "1.9.37",
+  "quarto_pandoc": "3.8.3",
+  "schema": "o002.toolchain-qa.v1",
+  "successful": true,
+  "tex_mutex": {
+    "abandoned_mutex_recovered": false,
+    "acquisition_receipt": {
+      "bytes": 315,
+      "path": "00_control/ENGLISH_TEX_MUTEX_ACQUISITION.json",
+      "sha256": "301c6a217e61bdd7c754dbda86092552e9ddf865ae135704a8e16ce15335ac3c"
+    },
+    "acquisition_receipt_verified": true,
+    "bounded_timeout_seconds": 600,
+    "name": "Global\\InterlanguageTeXSlotV1",
+    "run_id": "1197ab80-6ee7-45bc-bc73-0806c368ef46",
+    "scope": "deterministic-pair"
+  }
+}

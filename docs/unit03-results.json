@@ -1,0 +1,103 @@
+{
+  "broadcasting": {
+    "offset_shape": [
+      3
+    ],
+    "result": [
+      [
+        11,
+        18,
+        33
+      ],
+      [
+        41,
+        48,
+        63
+      ]
+    ],
+    "result_shape": [
+      2,
+      3
+    ],
+    "table_shape": [
+      2,
+      3
+    ]
+  },
+  "copy_vs_view": {
+    "base": [
+      0,
+      -10,
+      2,
+      3,
+      4,
+      5
+    ],
+    "copy": [
+      1,
+      99,
+      3
+    ],
+    "copy_shares_memory": false,
+    "view": [
+      -10,
+      2,
+      3
+    ],
+    "view_shares_memory": true
+  },
+  "floating_point": {
+    "close_to_0.6": true,
+    "expression": "sum([0.1, 0.2, 0.3])",
+    "is_exactly_0.6": false,
+    "result": "0.6000000000000001"
+  },
+  "payload_sha256": "781cfd2c59d88cf11245248052001e5b50e2b0c425b314e1252ec1b19028c0df",
+  "proof_boundary": {
+    "checked_case": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "proves_for_every_compatible_array": false,
+    "reason": "Checking one array tests the implementation on that case; a general claim requires a componentwise argument.",
+    "vectorized_matches_scalar_reference": true
+  },
+  "runtime": {
+    "numpy": "2.1.3"
+  },
+  "schema": "o002.unit03-results.v1",
+  "vectorization": {
+    "formula": "3*x-2",
+    "input": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "input_dtype": "int64",
+    "input_shape": [
+      4
+    ],
+    "input_unchanged": true,
+    "matches_scalar_reference": true,
+    "result": [
+      1,
+      4,
+      7,
+      10
+    ],
+    "result_shape": [
+      4
+    ],
+    "scalar_reference": [
+      1,
+      4,
+      7,
+      10
+    ],
+    "shape_preserved": true,
+    "sum_invariant": true
+  }
+}

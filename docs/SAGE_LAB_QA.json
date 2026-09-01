@@ -1,0 +1,41 @@
+{
+  "edition_version": "2026.08.31.en1",
+  "language": "en",
+  "result": {
+    "bytes": 2229,
+    "path": "output/unit05-sage-results.json",
+    "sha256": "04a96a60ac25f77ad28db2a302287b12b96e5f4e2a642003cc94cd8fcf130271"
+  },
+  "runtime": {
+    "environment_lock": {
+      "bytes": 34181,
+      "path": "environment/sage-ubuntu22.04-dpkg-lock.txt",
+      "sha256": "bbd7f235834660681327b975a816b71aabd6d31946e6c875bf55d06224a5d802"
+    },
+    "environment_receipt": {
+      "bytes": 575,
+      "path": "environment/SAGE_ENVIRONMENT_RECEIPT.json",
+      "sha256": "5fe62bee0260a17d7f44e488cd58312a7c4b3894ac93a09af837b18273194451"
+    },
+    "sage": "9.5",
+    "wsl_distribution": "Ubuntu-22.04"
+  },
+  "schema": "o002.sage-lab-qa.v1",
+  "source": {
+    "bytes": 5689,
+    "path": "source/code/unit05_sage_lab.py",
+    "sha256": "313c192f0516532b2354b843f7ada334e76a69bf4d734ea7b6e90018e1f29af8"
+  },
+  "successful": true,
+  "test_source": {
+    "bytes": 6189,
+    "path": "tests/test_unit05_sage.py",
+    "sha256": "2555968c8f9569d29d3480503dfc3f1d70784e5bc5c2ba850c3ffb93a21b91d3"
+  },
+  "tests": {
+    "command": "sage -python tests/test_unit05_sage.py",
+    "errors": 0,
+    "failures": 0,
+    "tests_run": 7
+  }
+}

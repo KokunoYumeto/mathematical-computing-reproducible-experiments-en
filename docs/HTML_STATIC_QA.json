@@ -1,0 +1,198 @@
+{
+  "checks": {
+    "english_language": true,
+    "heading_order": true,
+    "image_alternatives": true,
+    "local_links_and_fragments": true,
+    "local_profile_paths_absent": true,
+    "mathml_present": true,
+    "offline_runtime_resources": true,
+    "unique_ids": true
+  },
+  "counts": {
+    "css_files_checked": 5,
+    "embedded_runtime_resources": 64,
+    "images": 1,
+    "links": 1366,
+    "local_runtime_references": 257,
+    "mathml_elements": 272,
+    "pages": 15
+  },
+  "language": "en",
+  "output_inventory": [
+    {
+      "bytes": 40293,
+      "path": "index.html",
+      "sha256": "2949e3e489008999193f6c396e78a79771e98a1cee3b3c7232abbd076f21dff8"
+    },
+    {
+      "bytes": 59130,
+      "path": "source/units/01-komputasi-bukti.html",
+      "sha256": "7de082c1d1c09cc5a053c3f177a827e6ca7f26c8f552db2b1cccdef41bb525dd"
+    },
+    {
+      "bytes": 61981,
+      "path": "source/units/02-objek-fungsi.html",
+      "sha256": "89b1fe642d1f3365641d4a6d732f5a6ac9a232f0b6dc0193cb648db8dec68695"
+    },
+    {
+      "bytes": 71233,
+      "path": "source/units/03-array-vektorisasi.html",
+      "sha256": "61a8bbe818c5ca4cc1ab205cb468ebd44c65a3607f46cfe85fd9d87afc1ee36f"
+    },
+    {
+      "bytes": 99552,
+      "path": "source/units/04-visualisasi-integritas.html",
+      "sha256": "95113a8398179b58c705f2210368525dc4036610f2ca1b92ed7459a0263e27a1"
+    },
+    {
+      "bytes": 113643,
+      "path": "source/units/05-eksak-simbolik-sage.html",
+      "sha256": "2c9b39f0d1fc6197c3e5a3892a242e6377b5b95ba691508078eedbe283b4da11"
+    },
+    {
+      "bytes": 111178,
+      "path": "source/units/06-titik-mengambang-stabilitas.html",
+      "sha256": "d9c603c3d5a73c7abad087c8e866697ea4e9f299ce8754a7ec07f4b9922b0337"
+    },
+    {
+      "bytes": 62920,
+      "path": "source/units/07-rancangan-eksperimen.html",
+      "sha256": "fd43bed9b8365e989cd212fec5d2e27969eedd4575d47372e31c30ac06b4506b"
+    },
+    {
+      "bytes": 77159,
+      "path": "source/units/08-pengujian-validasi.html",
+      "sha256": "4cc6a6c837261133f0def7199128b16bfbfd6caf20c750f104d20f346bf6df38"
+    },
+    {
+      "bytes": 64648,
+      "path": "source/units/09-data-konfigurasi-provenans.html",
+      "sha256": "142521de418ffe62f4e046983496609760e7d3597153199fbbcac58c023d2049"
+    },
+    {
+      "bytes": 52536,
+      "path": "source/units/10-otomasi-pipa.html",
+      "sha256": "2427a36539aa87db624b2bdc4cd0d7b605f2415d4dea717e55ed6518fbfe1389"
+    },
+    {
+      "bytes": 87538,
+      "path": "source/units/11-eksperimen-numerik.html",
+      "sha256": "41465ad19041352180309b831587b1bb7b1f9a3552363d499c7eb71b4272b04c"
+    },
+    {
+      "bytes": 53298,
+      "path": "source/units/12-proyek-akhir.html",
+      "sha256": "140bdc5733c46ece4a36a2b78f18cb9080a74343d6ab482859f6fb3f3376c96e"
+    },
+    {
+      "bytes": 93126,
+      "path": "source/units/p01-menjalankan-eksperimen-python.html",
+      "sha256": "56285d7589141937c3c02dd60c811c363d485d8599e26f346f2c7f200c8e71c6"
+    },
+    {
+      "bytes": 123631,
+      "path": "source/units/p02-kontrol-koleksi-fungsi-modul-berkas.html",
+      "sha256": "e7f55f8ffc3a5479d9510af8a86700643d3816a9d9a8fd923ba0c69639b9262c"
+    }
+  ],
+  "runtime_resource_inventory": [
+    {
+      "bytes": 508361,
+      "path": "site_libs/bootstrap/bootstrap-fd460e4b8aec9c2402a9e5dfeb0c5f8c.min.css",
+      "sha256": "e760513c2ef1e44efe8978394d9255ccb962d3198c3766b1a8aed98202987bb0"
+    },
+    {
+      "bytes": 99464,
+      "path": "site_libs/bootstrap/bootstrap-icons.css",
+      "sha256": "01253947f506e030589e4f33fc7ec7ccdfb9505e2e596dedf16445f12e243c0a"
+    },
+    {
+      "bytes": 180288,
+      "path": "site_libs/bootstrap/bootstrap-icons.woff",
+      "sha256": "f55513b7b591cb84a3b87ff0e34ea24d4831d6fedc22e54b911ca64b5b544a15"
+    },
+    {
+      "bytes": 80668,
+      "path": "site_libs/bootstrap/bootstrap.min.js",
+      "sha256": "d2ea6c1e0cabca20d18e924b25a1cd0187c38ba7c33f60ab06e1b0402b9bcdb5"
+    },
+    {
+      "bytes": 9160,
+      "path": "site_libs/clipboard/clipboard.min.js",
+      "sha256": "e17a1d816e13c0826e0ed7febfabc3277f45571234bde0bf9120829a7169edc9"
+    },
+    {
+      "bytes": 5888,
+      "path": "site_libs/quarto-html/anchor.min.js",
+      "sha256": "69098e105d990f834cff1b7886d873444228ff63c590e5ff834d568f1115ed8b"
+    },
+    {
+      "bytes": 20084,
+      "path": "site_libs/quarto-html/popper.min.js",
+      "sha256": "4d50586b184724d39ddfe0f6582861664eddd5e806e5a79e0dbaa832361414d0"
+    },
+    {
+      "bytes": 3678,
+      "path": "site_libs/quarto-html/quarto-syntax-highlighting-7f8f88aac4f3542376d5c11b86a4c14d.css",
+      "sha256": "96d688dbd4c2de66404fd9b0e75d5b62573cbece9ee7011ca24d8bce1bbe044c"
+    },
+    {
+      "bytes": 26830,
+      "path": "site_libs/quarto-html/quarto.js",
+      "sha256": "4ecb60f215d96b2af0fe9d985c71e32863b1c993a64725a416ac18b5991c59c6"
+    },
+    {
+      "bytes": 2882,
+      "path": "site_libs/quarto-html/tabsets/tabsets.js",
+      "sha256": "a9c226bf70e82eaf5476f619cecfb70b4446b87ce4d1634d6404b0b2ba006d15"
+    },
+    {
+      "bytes": 1409,
+      "path": "site_libs/quarto-html/tippy.css",
+      "sha256": "5969f497d9158d7682f8219c6f13fa67269cdf5bf50a3931d95327151dee5678"
+    },
+    {
+      "bytes": 24033,
+      "path": "site_libs/quarto-html/tippy.umd.min.js",
+      "sha256": "41181eeec6d7ba64cb9165f0e95563e34e026bde79e7c13aeec83270429b6fae"
+    },
+    {
+      "bytes": 4570,
+      "path": "site_libs/quarto-nav/headroom.min.js",
+      "sha256": "5b80cc4165a661a3f2060d6bdb5ccff591f04c4f8e39a06c12d3c2544587cb17"
+    },
+    {
+      "bytes": 9636,
+      "path": "site_libs/quarto-nav/quarto-nav.js",
+      "sha256": "a3e9c8c52dd54d783a6d9294357ef104d17d03faf0a404b592216c0d71a9f717"
+    },
+    {
+      "bytes": 96397,
+      "path": "site_libs/quarto-search/autocomplete.umd.js",
+      "sha256": "cd9db3b7d812139a4679a2566ea8f01b2a80159490a60b9e9e813e81b5e00a05"
+    },
+    {
+      "bytes": 23539,
+      "path": "site_libs/quarto-search/fuse.min.js",
+      "sha256": "c57339c3fa16b1d69d9a6b46749a8139ef8d4fc9bbfe48144ff897aa7d4222ec"
+    },
+    {
+      "bytes": 43121,
+      "path": "site_libs/quarto-search/quarto-search.js",
+      "sha256": "1a23221f499b3993dc66ca5c8913e4e6602dfa4652337e9fbf75139ded5ece68"
+    },
+    {
+      "bytes": 67460,
+      "path": "source/units/04-visualisasi-integritas_files/figure-html/fig-o002-u04-progressive-output-1.png",
+      "sha256": "3a9276e5a601b1f7821d3932dcba5c51ed56e143967658128526b1cfdacb9533"
+    },
+    {
+      "bytes": 1524,
+      "path": "styles.css",
+      "sha256": "1e221cdf77b6903284d01ce9c0a0b1997a61ff24c04b08c951553a1074816712"
+    }
+  ],
+  "schema": "o002.english.html-static-qa.v1",
+  "successful": true
+}
