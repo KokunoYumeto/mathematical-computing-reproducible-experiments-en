@@ -1,0 +1,179 @@
+{
+  "authoritative_original_url": "https://kokunoyumeto.github.io/mathematical-computing-reproducible-experiments-id/",
+  "course_id": "B80",
+  "documents": [
+    {
+      "bytes": 41850,
+      "link_counts": {
+        "en": 1,
+        "id": 1,
+        "marker": 1,
+        "original": 1
+      },
+      "path": "docs/index.html",
+      "sha256": "c31be68f81df5e1a709f94ee87a3f1c94f260c21848aebcc63e4441ae82a256d"
+    },
+    {
+      "bytes": 60687,
+      "link_counts": {
+        "en": 1,
+        "id": 1,
+        "marker": 1,
+        "original": 1
+      },
+      "path": "docs/source/units/01-komputasi-bukti.html",
+      "sha256": "233e9ae125265af4c73df6f92a1993a14748e93d528f57b4081e3d0812aebd80"
+    },
+    {
+      "bytes": 63538,
+      "link_counts": {
+        "en": 1,
+        "id": 1,
+        "marker": 1,
+        "original": 1
+      },
+      "path": "docs/source/units/02-objek-fungsi.html",
+      "sha256": "b7af53c94426007456930dc54f827eeeac0f4a7f2cbd05f6f472b3194f255ccf"
+    },
+    {
+      "bytes": 72790,
+      "link_counts": {
+        "en": 1,
+        "id": 1,
+        "marker": 1,
+        "original": 1
+      },
+      "path": "docs/source/units/03-array-vektorisasi.html",
+      "sha256": "250cc922b49e55c97abd20531ddfb2ac9e3f8eef6b32692e8685af74dd34433c"
+    },
+    {
+      "bytes": 101109,
+      "link_counts": {
+        "en": 1,
+        "id": 1,
+        "marker": 1,
+        "original": 1
+      },
+      "path": "docs/source/units/04-visualisasi-integritas.html",
+      "sha256": "476cdbbd87ea3f186fd4843274d028ead7748649ef2725a26b3b0b7e49388183"
+    },
+    {
+      "bytes": 115200,
+      "link_counts": {
+        "en": 1,
+        "id": 1,
+        "marker": 1,
+        "original": 1
+      },
+      "path": "docs/source/units/05-eksak-simbolik-sage.html",
+      "sha256": "91f66b16f76fa0d8206c640f7ae8cad7d811d2b587f1a7eb7069ddcb8ff5ef60"
+    },
+    {
+      "bytes": 112735,
+      "link_counts": {
+        "en": 1,
+        "id": 1,
+        "marker": 1,
+        "original": 1
+      },
+      "path": "docs/source/units/06-titik-mengambang-stabilitas.html",
+      "sha256": "9deeec4cb30aa522d4d7a0eb645775713d686fe288d68aaad1414bbd6cf08a4d"
+    },
+    {
+      "bytes": 64477,
+      "link_counts": {
+        "en": 1,
+        "id": 1,
+        "marker": 1,
+        "original": 1
+      },
+      "path": "docs/source/units/07-rancangan-eksperimen.html",
+      "sha256": "0b1a938101a4921c688f3123d94d12efeeb3e7057cb18da8bd3ce48edbf6203c"
+    },
+    {
+      "bytes": 78716,
+      "link_counts": {
+        "en": 1,
+        "id": 1,
+        "marker": 1,
+        "original": 1
+      },
+      "path": "docs/source/units/08-pengujian-validasi.html",
+      "sha256": "56f9055d3379a6ed39ea3178bca868192c51c66b2d3ac6cc6477521c697fad24"
+    },
+    {
+      "bytes": 66205,
+      "link_counts": {
+        "en": 1,
+        "id": 1,
+        "marker": 1,
+        "original": 1
+      },
+      "path": "docs/source/units/09-data-konfigurasi-provenans.html",
+      "sha256": "4becef942e44a7bcf65be6e5a4ccf2d91ffe81556fbf5823bfc55912b26ebc30"
+    },
+    {
+      "bytes": 54093,
+      "link_counts": {
+        "en": 1,
+        "id": 1,
+        "marker": 1,
+        "original": 1
+      },
+      "path": "docs/source/units/10-otomasi-pipa.html",
+      "sha256": "bd3e2579ddf3fc09c56b14441acfc9e804f008baacf31a68f7b716f80870e310"
+    },
+    {
+      "bytes": 89095,
+      "link_counts": {
+        "en": 1,
+        "id": 1,
+        "marker": 1,
+        "original": 1
+      },
+      "path": "docs/source/units/11-eksperimen-numerik.html",
+      "sha256": "eb40055800420e51ad62863593de2aa926c5a351dd63e2eac78764e017f0e3c9"
+    },
+    {
+      "bytes": 54855,
+      "link_counts": {
+        "en": 1,
+        "id": 1,
+        "marker": 1,
+        "original": 1
+      },
+      "path": "docs/source/units/12-proyek-akhir.html",
+      "sha256": "917d721e34109ffc1ae1110086465633007fde5d060c99340207a50afd040a05"
+    },
+    {
+      "bytes": 94683,
+      "link_counts": {
+        "en": 1,
+        "id": 1,
+        "marker": 1,
+        "original": 1
+      },
+      "path": "docs/source/units/p01-menjalankan-eksperimen-python.html",
+      "sha256": "331fe4b3c56cfaa11d2912c0797bfe87843f641a734d6ce9968f609d81949c99"
+    },
+    {
+      "bytes": 125188,
+      "link_counts": {
+        "en": 1,
+        "id": 1,
+        "marker": 1,
+        "original": 1
+      },
+      "path": "docs/source/units/p02-kontrol-koleksi-fungsi-modul-berkas.html",
+      "sha256": "672a7e4bca9f2bea3c8b8b404a9652f205915d3f9dea0719d3659cfd3a481219"
+    }
+  ],
+  "en_course_url": "https://kokunoyumeto.github.io/program-matematika-indonesia/en/#course-B80",
+  "html_documents": 15,
+  "id_course_url": "https://kokunoyumeto.github.io/program-matematika-indonesia/id/#course-B80",
+  "published_root": [
+    "docs"
+  ],
+  "repository": "mathematical-computing-reproducible-experiments-en",
+  "status": "pass"
+}
