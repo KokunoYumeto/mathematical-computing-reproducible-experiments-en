@@ -24,8 +24,7 @@ source location, hash, license, use type, attribution, and change notice in
 from Walls must remain a separate CC BY-NC-SA 4.0 component; it must not be
 relabeled as CC BY-SA or MIT.
 
-The Indonesian original is preserved at
-<https://doi.org/10.5281/zenodo.22053905>, with editable source at
+The Indonesian original, with its editable source, is at
 <https://github.com/KokunoYumeto/mathematical-computing-reproducible-experiments-id>.
 Credit to the O002 project contributors and the original work is retained.
 Neither the original course nor the English edition implies endorsement by

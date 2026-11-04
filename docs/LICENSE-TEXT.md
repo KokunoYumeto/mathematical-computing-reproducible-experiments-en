@@ -12,8 +12,7 @@ editors, or reference sources.
 
 Attribution: **O002 project contributors**, *Mathematical Computing and
 Reproducible Experiments*, English edition of *Komputasi Matematis dan
-Eksperimen yang Dapat Direproduksi*. Indonesian source edition:
-<https://doi.org/10.5281/zenodo.22053905>; editable source:
+Eksperimen yang Dapat Direproduksi*. Indonesian source edition and editable source:
 <https://github.com/KokunoYumeto/mathematical-computing-reproducible-experiments-id>.
 
 Change notice: learner-facing prose, guidance, laboratory explanations,

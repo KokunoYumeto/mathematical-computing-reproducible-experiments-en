@@ -6,7 +6,7 @@ fourteen selected unit IDs (P01, P02, U01-U12), seventy-five exercises with
 hints and full solutions, mathematical content, executable labs, and the
 explicit prerequisite boundaries of the Indonesian edition.
 
-The source edition is [version 2026.08.22.1](https://doi.org/10.5281/zenodo.22053905).
+The source edition is [version 2026.08.22.1](https://github.com/KokunoYumeto/mathematical-computing-reproducible-experiments-id/releases/tag/v2026.08.22.1).
 The [source repository](https://github.com/KokunoYumeto/mathematical-computing-reproducible-experiments-id)
 is identified at commit `403e93a6d8bdadbcd42385981bbe4b39577ca069`.
 The input file hashes in `00_control/SOURCE_WITNESS.json` bind the selected
@@ -35,7 +35,7 @@ generated CSV path.
 The text and translation are CC BY-SA 4.0. Original project code is MIT.
 Runtime components keep their own licenses. See `LICENSE-TEXT.md`,
 `LICENSE-CODE.md`, `THIRD_PARTY.md`, and `RUNTIME-LICENSES.md`.
-Production assistance: OpenAI Codex gpt-5.6-sol, Ultra, at the user's direction.
+Translated by AI: OpenAI Codex gpt-5.6-sol, Ultra.
 
 English validation and publication are recorded independently; an Indonesian
 receipt is not an English pass. The source validator protects IDs, formulas,
