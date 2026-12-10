@@ -1,4 +1,4 @@
 # Demonstration package licenses
 
-The package documentation is licensed under CC BY-SA 4.0. Example code is
-licensed under MIT.
+The package documentation and example code are dedicated to the public domain
+under CC0 1.0.

@@ -51,7 +51,7 @@
       "kind": "notebook",
       "path": "source/notebooks/o002-p01-clean-kernel.ipynb",
       "producer": "cmp-o002-p01-notebook-generator",
-      "sha256": "afefbb4797cfc8b938bb0edfdc6ec5077ea25fe58ac1fd9126b4f35ec4f6f4dd",
+      "sha256": "880ed10ed9b82b472792490bc66586645456c0b70ea7c6e5a0e468c41b5c1c8c",
       "state": "current"
     },
     {
@@ -155,7 +155,7 @@
       "kind": "result_json",
       "path": "output/unit09-results.json",
       "producer": "cmp-o002-u09-code",
-      "sha256": "696e20d2b1819137a4fd89a00e5f5fd7c82bd6e1d1bf173977decc5453b83b0f",
+      "sha256": "bcb5709a85af1dd6620a6613e2d80b78f8c43f4184858dd4143a4e63562dcbb9",
       "state": "current"
     },
     {
@@ -173,7 +173,7 @@
       "kind": "result_json",
       "path": "output/unit12-results.json",
       "producer": "cmp-o002-u12-code",
-      "sha256": "b1b4528d5fccf0afbf4df9aeb134a887feadc726bdb97cf5d9f6b3286c1441a6",
+      "sha256": "08f5a57ae8959ec47fe0a636fa81dad371830d863d881231de15eb8d30d354a0",
       "state": "current"
     },
     {
@@ -260,7 +260,7 @@
       "kind": "reader_pdf",
       "path": "output/Mathematical-Computing-and-Reproducible-Experiments.pdf",
       "producer": "pipeline-o002-build",
-      "sha256": "12aedcef4d00df81f4d269ac14eb7fc545fbfc057572b6942f15303506e604b2",
+      "sha256": "7256418d82283d6a5789619c9b633b506f0a3355e164b23e7d00a9f6d5f3a1fd",
       "state": "current"
     },
     {
@@ -269,7 +269,7 @@
       "kind": "reader_epub",
       "path": "output/Mathematical-Computing-and-Reproducible-Experiments.epub",
       "producer": "pipeline-o002-build",
-      "sha256": "ed1f8b3e93e56313f27f03f93d1941e39a5485af9975d26f53deef454285e0d8",
+      "sha256": "73fd514991c6c8bdc12ce67418314bcd75c8d9c4ce4f739b1a5abd1b93bda2cf",
       "state": "current"
     },
     {
@@ -292,7 +292,7 @@
       "bytes": 19838,
       "id": "cmp-o002-p01-text",
       "kind": "reader_text",
-      "license": "CC BY-SA 4.0",
+      "license": "CC0-1.0",
       "path": "source/units/p01-menjalankan-eksperimen-python.qmd",
       "sha256": "ff0068d64c6eb1aa574c107e0abe5eb0d603bbb01bb50d49069f399aff3266a3",
       "source": "src-o002-original"
@@ -301,16 +301,16 @@
       "bytes": 4088,
       "id": "cmp-o002-p01-code",
       "kind": "software",
-      "license": "MIT",
+      "license": "CC0-1.0",
       "path": "source/code/primer01_execution.py",
-      "sha256": "c2bd879117a0fc2aa8d01a58a427a0b94fa51153d813c72fb8d276e4d6b95c9b",
+      "sha256": "4ef2097b80d012ff633859c52244012fbba21edfb9b6f42c5627dc1dcb4b99cd",
       "source": "src-o002-original"
     },
     {
       "bytes": 7617,
       "id": "cmp-o002-p01-test",
       "kind": "test",
-      "license": "MIT",
+      "license": "CC0-1.0",
       "path": "tests/test_primer01.py",
       "sha256": "58f3ed1880fca5b7ad30f96f47558ed882775ab4d23146e8666100cb476db753",
       "source": "src-o002-original"
@@ -319,7 +319,7 @@
       "bytes": 25402,
       "id": "cmp-o002-p02-text",
       "kind": "reader_text",
-      "license": "CC BY-SA 4.0",
+      "license": "CC0-1.0",
       "path": "source/units/p02-kontrol-koleksi-fungsi-modul-berkas.qmd",
       "sha256": "de3f06d0e0d74f31ead90c12452bdda7d246936f9985f3259980aafa95c9acac",
       "source": "src-o002-original"
@@ -328,25 +328,25 @@
       "bytes": 7425,
       "id": "cmp-o002-p02-code",
       "kind": "software",
-      "license": "MIT",
+      "license": "CC0-1.0",
       "path": "source/code/primer02_control_files.py",
-      "sha256": "dda9524b76c094191e67f4b8383aca4507a2094776fe1630bc949d8f4b93ca05",
+      "sha256": "5b637066ad823cfc33ce388ef4d7edc9b5d554cd47b87d2921e165bda7d27d6e",
       "source": "src-o002-original"
     },
     {
       "bytes": 24703,
       "id": "cmp-o002-p02-test",
       "kind": "test",
-      "license": "MIT",
+      "license": "CC0-1.0",
       "path": "tests/test_primer02.py",
-      "sha256": "4dad2dfcc4d911bc5f9ea72048835a48c5bae5432985f841d57b9c146155ab03",
+      "sha256": "20e0bdd59c5e4d95c00bd464d9403b017e2ee37c8b2a9c501e070294d8b5b424",
       "source": "src-o002-original"
     },
     {
       "bytes": 9124,
       "id": "cmp-o002-u01-text",
       "kind": "reader_text",
-      "license": "CC BY-SA 4.0",
+      "license": "CC0-1.0",
       "path": "source/units/01-komputasi-bukti.qmd",
       "sha256": "012bffd71ed7d6420bf9ed052e4c0ae9d7e5da97d283b4c132cf5204073b3ffa",
       "source": "src-o002-original"
@@ -355,7 +355,7 @@
       "bytes": 3278,
       "id": "cmp-o002-u01-code",
       "kind": "software",
-      "license": "MIT",
+      "license": "CC0-1.0",
       "path": "source/code/unit01_experiment.py",
       "sha256": "753b848361e86de084e212484b0f20afac69e3fe4a22b7ccbddd9103d29d5d52",
       "source": "src-o002-original"
@@ -364,7 +364,7 @@
       "bytes": 2546,
       "id": "cmp-o002-u01-test",
       "kind": "test",
-      "license": "MIT",
+      "license": "CC0-1.0",
       "path": "tests/test_unit01.py",
       "sha256": "73a009a7bb114e5a55b21c491da29a1ccbab35e623c2b6c5219433ffe0adb3ed",
       "source": "src-o002-original"
@@ -373,7 +373,7 @@
       "bytes": 9293,
       "id": "cmp-o002-u02-text",
       "kind": "reader_text",
-      "license": "CC BY-SA 4.0",
+      "license": "CC0-1.0",
       "path": "source/units/02-objek-fungsi.qmd",
       "sha256": "7a86e64ef733889582b8a143a14f92946d824d63c4fb186b596095dbf5493521",
       "source": "src-o002-original"
@@ -382,7 +382,7 @@
       "bytes": 2031,
       "id": "cmp-o002-u02-code",
       "kind": "software",
-      "license": "MIT",
+      "license": "CC0-1.0",
       "path": "source/code/unit02_objects.py",
       "sha256": "e83a5779c7b912c1ebce9163850614dafd87082ebcf9cd5464577ece190c51b4",
       "source": "src-o002-original"
@@ -391,7 +391,7 @@
       "bytes": 2002,
       "id": "cmp-o002-u02-test",
       "kind": "test",
-      "license": "MIT",
+      "license": "CC0-1.0",
       "path": "tests/test_unit02.py",
       "sha256": "f57643597a271f285f7bb14ccef93632a662422f21423b59e2831c4d68764f11",
       "source": "src-o002-original"
@@ -400,7 +400,7 @@
       "bytes": 11750,
       "id": "cmp-o002-u03-text",
       "kind": "reader_text",
-      "license": "CC BY-SA 4.0",
+      "license": "CC0-1.0",
       "path": "source/units/03-array-vektorisasi.qmd",
       "sha256": "b322a22741b2c58489940da61e33d6558856d94620938a67ee89b237d0109a53",
       "source": "src-o002-original"
@@ -409,7 +409,7 @@
       "bytes": 5826,
       "id": "cmp-o002-u03-code",
       "kind": "software",
-      "license": "MIT",
+      "license": "CC0-1.0",
       "path": "source/code/unit03_arrays.py",
       "sha256": "cf35094a81d9564e2f539b4bc5ee9ec597dca7daf34be9e3da0de839df1b31e5",
       "source": "src-o002-original"
@@ -418,7 +418,7 @@
       "bytes": 3531,
       "id": "cmp-o002-u03-test",
       "kind": "test",
-      "license": "MIT",
+      "license": "CC0-1.0",
       "path": "tests/test_unit03.py",
       "sha256": "33c69b6f0e912287a1369c4f7f20d89c9f8c581cdaa8a82185434b2f3dcd8494",
       "source": "src-o002-original"
@@ -427,7 +427,7 @@
       "bytes": 20927,
       "id": "cmp-o002-u04-text",
       "kind": "reader_text",
-      "license": "CC BY-SA 4.0",
+      "license": "CC0-1.0",
       "path": "source/units/04-visualisasi-integritas.qmd",
       "sha256": "e7a73021667b397173aa5bdae264b6e57427b837a32c006a651aabcaad09cad6",
       "source": "src-o002-original"
@@ -436,7 +436,7 @@
       "bytes": 11367,
       "id": "cmp-o002-u04-code",
       "kind": "software",
-      "license": "MIT",
+      "license": "CC0-1.0",
       "path": "source/code/unit04_visualization.py",
       "sha256": "f10116edee0a6a7836af2d21969bd09efa3718887e0cf43ea0a7b5feccf630ee",
       "source": "src-o002-original"
@@ -445,7 +445,7 @@
       "bytes": 6870,
       "id": "cmp-o002-u04-test",
       "kind": "test",
-      "license": "MIT",
+      "license": "CC0-1.0",
       "path": "tests/test_unit04.py",
       "sha256": "abd7f0ede86fd7d9c62d72a616a4f74622a959420a3cabd6186e0eba2833da74",
       "source": "src-o002-original"
@@ -454,7 +454,7 @@
       "bytes": 20917,
       "id": "cmp-o002-u05-text",
       "kind": "reader_text",
-      "license": "CC BY-SA 4.0",
+      "license": "CC0-1.0",
       "path": "source/units/05-eksak-simbolik-sage.qmd",
       "sha256": "d60f022d43afddac2c81bc518a315c5c42f8f2ca88ba72c28be974129a871451",
       "source": "src-o002-original"
@@ -463,7 +463,7 @@
       "bytes": 6945,
       "id": "cmp-o002-u05-code",
       "kind": "software",
-      "license": "MIT",
+      "license": "CC0-1.0",
       "path": "source/code/unit05_symbolic.py",
       "sha256": "03b0101a68b075d41047372482da40229613474651f5aebef1fdea4dca3d54a5",
       "source": "src-o002-original"
@@ -472,7 +472,7 @@
       "bytes": 4356,
       "id": "cmp-o002-u05-test",
       "kind": "test",
-      "license": "MIT",
+      "license": "CC0-1.0",
       "path": "tests/test_unit05.py",
       "sha256": "1d1b167ba6b77673b456ba1c117cfc4ad0ed263cd3b4d7afcbdbf5a18c37fd8f",
       "source": "src-o002-original"
@@ -481,7 +481,7 @@
       "bytes": 21198,
       "id": "cmp-o002-u06-text",
       "kind": "reader_text",
-      "license": "CC BY-SA 4.0",
+      "license": "CC0-1.0",
       "path": "source/units/06-titik-mengambang-stabilitas.qmd",
       "sha256": "5aeb6114dd54bd3dc7748e400e5f03749c9b2ee45efb61567e4183c4f8c2e586",
       "source": "src-o002-original"
@@ -490,7 +490,7 @@
       "bytes": 16821,
       "id": "cmp-o002-u06-code",
       "kind": "software",
-      "license": "MIT",
+      "license": "CC0-1.0",
       "path": "source/code/unit06_floating.py",
       "sha256": "ddaf3c18dc9570c1838caade1fc43e67d6e6c651634940ea3f6c2b1698be7366",
       "source": "src-o002-original"
@@ -499,7 +499,7 @@
       "bytes": 7917,
       "id": "cmp-o002-u06-test",
       "kind": "test",
-      "license": "MIT",
+      "license": "CC0-1.0",
       "path": "tests/test_unit06.py",
       "sha256": "a060d5d929818ff61bb306b050af39b2b5dbd5db7cd0cca407dfb272959b3841",
       "source": "src-o002-original"
@@ -508,7 +508,7 @@
       "bytes": 15251,
       "id": "cmp-o002-u07-text",
       "kind": "reader_text",
-      "license": "CC BY-SA 4.0",
+      "license": "CC0-1.0",
       "path": "source/units/07-rancangan-eksperimen.qmd",
       "sha256": "313493a44740fd508b470c296d776124866c36bcb556ed9b9cf0f527653b32ba",
       "source": "src-o002-original"
@@ -517,7 +517,7 @@
       "bytes": 12734,
       "id": "cmp-o002-u07-code",
       "kind": "software",
-      "license": "MIT",
+      "license": "CC0-1.0",
       "path": "source/code/unit07_experiment_design.py",
       "sha256": "f46e9c32d87065324852310d2321e0d86d3203c4766cba006e1a07edf703fc2f",
       "source": "src-o002-original"
@@ -526,7 +526,7 @@
       "bytes": 6366,
       "id": "cmp-o002-u07-test",
       "kind": "test",
-      "license": "MIT",
+      "license": "CC0-1.0",
       "path": "tests/test_unit07.py",
       "sha256": "1e71d82ae60df097b8b888dc15e28fd3253016b7b6a887c0ae0903dbb9e3306f",
       "source": "src-o002-original"
@@ -535,7 +535,7 @@
       "bytes": 13993,
       "id": "cmp-o002-u08-text",
       "kind": "reader_text",
-      "license": "CC BY-SA 4.0",
+      "license": "CC0-1.0",
       "path": "source/units/08-pengujian-validasi.qmd",
       "sha256": "d8839459c1f27a5b642ff821ed84bc88f09785ff06a98b8a06f17d7abe73ce2c",
       "source": "src-o002-original"
@@ -544,7 +544,7 @@
       "bytes": 8009,
       "id": "cmp-o002-u08-code",
       "kind": "software",
-      "license": "MIT",
+      "license": "CC0-1.0",
       "path": "source/code/unit08_validation.py",
       "sha256": "de5a1b65c82e28dc42b8875d1fdeb64474d0b526faf5e1601fd65f68da05ffd5",
       "source": "src-o002-original"
@@ -553,7 +553,7 @@
       "bytes": 4002,
       "id": "cmp-o002-u08-test",
       "kind": "test",
-      "license": "MIT",
+      "license": "CC0-1.0",
       "path": "tests/test_unit08.py",
       "sha256": "20fac49aafa94c271b76718adbfbd26089b724f7e63539b1a14c1cc42e9332db",
       "source": "src-o002-original"
@@ -562,7 +562,7 @@
       "bytes": 15494,
       "id": "cmp-o002-u09-text",
       "kind": "reader_text",
-      "license": "CC BY-SA 4.0",
+      "license": "CC0-1.0",
       "path": "source/units/09-data-konfigurasi-provenans.qmd",
       "sha256": "78e2c3d53c8c95c762289accd48a1e02b09212fe389a0b34d5bab61b43cc955b",
       "source": "src-o002-original"
@@ -571,25 +571,25 @@
       "bytes": 16494,
       "id": "cmp-o002-u09-code",
       "kind": "software",
-      "license": "MIT",
+      "license": "CC0-1.0",
       "path": "source/code/unit09_provenance.py",
-      "sha256": "af5af70a48ec7417a539f7cdf3bd2ef469b91658737dd395f2e6632def936550",
+      "sha256": "0d4ca5f594f02a16e02e982a584f5deec7c415f1a3b40e1501ece71d4546c41a",
       "source": "src-o002-original"
     },
     {
       "bytes": 8706,
       "id": "cmp-o002-u09-test",
       "kind": "test",
-      "license": "MIT",
+      "license": "CC0-1.0",
       "path": "tests/test_unit09.py",
-      "sha256": "b3acacb1297d7d09f26a465a2c7b6148c1ffd52b07821ec1e392ab6259ce8ef7",
+      "sha256": "da063f6b343403eb44327467e7e6d40a13de02c0317000f31c8888cbdd636508",
       "source": "src-o002-original"
     },
     {
       "bytes": 9020,
       "id": "cmp-o002-u10-text",
       "kind": "reader_text",
-      "license": "CC BY-SA 4.0",
+      "license": "CC0-1.0",
       "path": "source/units/10-otomasi-pipa.qmd",
       "sha256": "f23443a7d4d79c4e38922901e5ef86ffd3031c39273564db02eab742f5a7a852",
       "source": "src-o002-original"
@@ -598,7 +598,7 @@
       "bytes": 7431,
       "id": "cmp-o002-u10-code",
       "kind": "software",
-      "license": "MIT",
+      "license": "CC0-1.0",
       "path": "source/code/unit10_pipeline.py",
       "sha256": "96b794cd24e548d9a622493ab0f1ed23a9a90879d811878ae7271e3fae9dfc55",
       "source": "src-o002-original"
@@ -607,7 +607,7 @@
       "bytes": 8507,
       "id": "cmp-o002-u10-test",
       "kind": "test",
-      "license": "MIT",
+      "license": "CC0-1.0",
       "path": "tests/test_unit10.py",
       "sha256": "c52deda8340fe243f64c88f347459727dd27a371c495e1f736068c5439a50c65",
       "source": "src-o002-original"
@@ -616,7 +616,7 @@
       "bytes": 15628,
       "id": "cmp-o002-u11-text",
       "kind": "reader_text",
-      "license": "CC BY-SA 4.0",
+      "license": "CC0-1.0",
       "path": "source/units/11-eksperimen-numerik.qmd",
       "sha256": "068bd461ca690257df96b42362f649da30c2a6396a149fb69bae33e847113057",
       "source": "src-o002-original"
@@ -625,7 +625,7 @@
       "bytes": 14946,
       "id": "cmp-o002-u11-code",
       "kind": "software",
-      "license": "MIT",
+      "license": "CC0-1.0",
       "path": "source/code/unit11_numerical.py",
       "sha256": "cd78236d3471f20fcea97f7f7dc08c91e2113702519dc8bddefae7599d170a03",
       "source": "src-o002-original"
@@ -634,7 +634,7 @@
       "bytes": 8518,
       "id": "cmp-o002-u11-test",
       "kind": "test",
-      "license": "MIT",
+      "license": "CC0-1.0",
       "path": "tests/test_unit11.py",
       "sha256": "58725c088ab9058d051b4c7aafe9699c377a21a8261e8ecb54af299e39f87ba1",
       "source": "src-o002-original"
@@ -643,7 +643,7 @@
       "bytes": 10349,
       "id": "cmp-o002-u12-text",
       "kind": "reader_text",
-      "license": "CC BY-SA 4.0",
+      "license": "CC0-1.0",
       "path": "source/units/12-proyek-akhir.qmd",
       "sha256": "2434f04797582661c1b589fbe4f5630d1d6880af70dd00ced7bbdbfdcbcf8c01",
       "source": "src-o002-original"
@@ -652,7 +652,7 @@
       "bytes": 11702,
       "id": "cmp-o002-u12-code",
       "kind": "software",
-      "license": "MIT",
+      "license": "CC0-1.0",
       "path": "source/code/unit12_capstone.py",
       "sha256": "e9025e8d4589948f3678fc320bce6ad08e4cd6247908068e77fa966e06b7109f",
       "source": "src-o002-original"
@@ -661,7 +661,7 @@
       "bytes": 10862,
       "id": "cmp-o002-u12-test",
       "kind": "test",
-      "license": "MIT",
+      "license": "CC0-1.0",
       "path": "tests/test_unit12.py",
       "sha256": "1143ecdb5b3de8803811ebc0d1cd263143cc16818606c1b78aa9dabd88c06144",
       "source": "src-o002-original"
@@ -670,7 +670,7 @@
       "bytes": 5659,
       "id": "cmp-o002-p01-notebook-generator",
       "kind": "software",
-      "license": "MIT",
+      "license": "CC0-1.0",
       "path": "scripts/make_notebook_supplement.py",
       "sha256": "1a64c866ef34eada83b2be96240e19be4c771cc8c82c6b84382297f67b132bf6",
       "source": "src-o002-original"
@@ -679,7 +679,7 @@
       "bytes": 5278,
       "id": "cmp-o002-p01-notebook-test",
       "kind": "test",
-      "license": "MIT",
+      "license": "CC0-1.0",
       "path": "tests/test_notebook_supplement.py",
       "sha256": "2ca9d77546a03b192689c47000fab77166efcb6dafc2f707e732a5ff084bf8af",
       "source": "src-o002-original"
@@ -688,7 +688,7 @@
       "bytes": 5689,
       "id": "cmp-o002-u05-sage-code",
       "kind": "software",
-      "license": "MIT",
+      "license": "CC0-1.0",
       "path": "source/code/unit05_sage_lab.py",
       "sha256": "313c192f0516532b2354b843f7ada334e76a69bf4d734ea7b6e90018e1f29af8",
       "source": "src-o002-original"
@@ -697,7 +697,7 @@
       "bytes": 6189,
       "id": "cmp-o002-u05-sage-test",
       "kind": "test",
-      "license": "MIT",
+      "license": "CC0-1.0",
       "path": "tests/test_unit05_sage.py",
       "sha256": "2555968c8f9569d29d3480503dfc3f1d70784e5bc5c2ba850c3ffb93a21b91d3",
       "source": "src-o002-original"
@@ -3623,7 +3623,7 @@
     {
       "id": "src-o002-original",
       "identity": "Independently authored course; additive English translation and localization. Frozen Indonesian catalog SHA-256 447a7ae670a8232a08b24db4ab6288df6f0c3b4d46462206b173830fc55c085d",
-      "license": "CC BY-SA 4.0 text; MIT code",
+      "license": "CC0-1.0 (text and code)",
       "role": "original",
       "title": "O002 original coursebook: English-access edition of the Indonesian source",
       "used_in_current_units": true

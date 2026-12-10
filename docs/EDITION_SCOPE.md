@@ -32,9 +32,9 @@ The P02 CSV lesson explicitly creates its sample input before reading it;
 the inherited nonexistent input path is replaced by the companion's actual
 generated CSV path.
 
-The text and translation are CC BY-SA 4.0. Original project code is MIT.
-Runtime components keep their own licenses. See `LICENSE-TEXT.md`,
-`LICENSE-CODE.md`, `THIRD_PARTY.md`, and `RUNTIME-LICENSES.md`.
+The text, the translation and the original project code are dedicated to the
+public domain under CC0 1.0. Runtime components keep their own licenses. See
+`LICENSE-TEXT.md`, `LICENSE-CODE.md`, `THIRD_PARTY.md`, and `RUNTIME-LICENSES.md`.
 Translated by AI: OpenAI Codex gpt-5.6-sol, Ultra.
 
 English validation and publication are recorded independently; an Indonesian

@@ -22,11 +22,11 @@ Any future use of donor material must first receive a component record,
 source location, hash, license, use type, attribution, and change notice in
 [backend/catalog.json](backend/catalog.json). For example, material adapted
 from Walls must remain a separate CC BY-NC-SA 4.0 component; it must not be
-relabeled as CC BY-SA or MIT.
+relabeled as CC0.
 
 The Indonesian original, with its editable source, is at
 <https://github.com/KokunoYumeto/mathematical-computing-reproducible-experiments-id>.
-Credit to the O002 project contributors and the original work is retained.
+Credit to the original work is retained.
 Neither the original course nor the English edition implies endorsement by
 the authors or institutions named as references.
 
@@ -34,8 +34,8 @@ the authors or institutions named as references.
 
 The inherited reader toolchain uses Quarto 1.9.37 and local JavaScript, CSS,
 icons, and fonts so that the reader can operate without a CDN. These runtime
-files are not original O002 code and are not relicensed as MIT by this
-edition. The component inventory, retained copyright notices, and license
+files are not original O002 code and are not covered by this edition's CC0
+dedication. The component inventory, retained copyright notices, and license
 texts are available in [RUNTIME-LICENSES.md](RUNTIME-LICENSES.md). The final
 English build must verify that its actual runtime inventory matches those
 notices; an inherited inventory is not a completed English build receipt.

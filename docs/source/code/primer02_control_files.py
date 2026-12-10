@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: MIT
+# SPDX-License-Identifier: CC0-1.0
 """Primer P02 companion code: control flow, collections, functions, modules, and files."""
 
 from __future__ import annotations

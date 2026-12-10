@@ -1,25 +1,22 @@
-# Text license
+# Text licence
 
-The original course text and this English translation are licensed under
-**Creative Commons Attribution-ShareAlike 4.0 International (CC BY-SA 4.0)**.
+The original course text and this English translation were produced by AI: the
+course was written in Indonesian and translated into English by OpenAI Codex
+(GPT-5.6 Sol at reasoning effort ultra); the PDF, LaTeX and EPUB format edition
+of 3 October 2026 was produced by OpenAI Codex (GPT-6 Astra at reasoning effort
+ultra). The text has no human author and, in our understanding, is not protected
+by copyright; where any right exists nonetheless, it is dedicated to the public
+domain under CC0 1.0 Universal. This covers every version of this text in this
+repository and its releases, including versions that name CC BY-SA 4.0.
 
-Official license text: <https://creativecommons.org/licenses/by-sa/4.0/legalcode>
+Legal code: <https://creativecommons.org/publicdomain/zero/1.0/legalcode>
 
-When reusing the material, give appropriate credit, link to the license, and
-indicate changes. If you share adapted material, distribute it under the same
-license as required by its terms. Do not imply endorsement by the authors,
-editors, or reference sources.
-
-Attribution: **O002 project contributors**, *Mathematical Computing and
-Reproducible Experiments*, English edition of *Komputasi Matematis dan
-Eksperimen yang Dapat Direproduksi*. Indonesian source edition and editable source:
+Indonesian source edition and editable source:
 <https://github.com/KokunoYumeto/mathematical-computing-reproducible-experiments-id>.
+Learner-facing prose, guidance, laboratory explanations, exercises, hints and
+solutions were translated into English, keeping the course's stable identifiers
+and mathematical content. The Indonesian edition remains separate.
 
-Change notice: learner-facing prose, guidance, laboratory explanations,
-exercises, hints, and solutions have been translated into English while
-preserving the course's stable identifiers and mathematical content. The
-Indonesian edition remains separate and unchanged by this English work.
-
-Third-party material is not automatically covered by this license. See
+Third-party material is not covered by this dedication. See
 [THIRD_PARTY.md](THIRD_PARTY.md) and the component-level source, rights, and
 path records in [backend/catalog.json](backend/catalog.json).

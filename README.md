@@ -38,7 +38,7 @@ HTML reader provides MathML and accessible descriptions. Errors may remain.
 
 ## Sources and credits
 
-- O002 project contributors, *Komputasi Matematis dan Eksperimen yang Dapat Direproduksi*
+- OpenAI Codex (GPT-5.6 Sol at reasoning effort ultra), *Komputasi Matematis dan Eksperimen yang Dapat Direproduksi*
   ([Indonesian edition](https://github.com/KokunoYumeto/mathematical-computing-reproducible-experiments-id)), written for
   this programme.
 - Reference works, used for comparison only, with no text, figures, exercises, data or code copied: Patrick Walls,
@@ -50,5 +50,6 @@ HTML reader provides MathML and accessible descriptions. Errors may remain.
 
 ## Licence
 
-The text and translation are available under CC BY-SA 4.0 ([LICENSE-TEXT.md](docs/LICENSE-TEXT.md)); the original code
-is MIT ([LICENSE-CODE.md](docs/LICENSE-CODE.md)); runtime components keep their own licences.
+The text, the translation and the original code were produced by AI and are dedicated to the public domain under
+CC0 1.0 ([LICENSE-TEXT.md](docs/LICENSE-TEXT.md), [LICENSE-CODE.md](docs/LICENSE-CODE.md)); runtime components keep their
+own licences.

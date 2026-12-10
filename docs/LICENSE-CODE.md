@@ -1,22 +1,13 @@
-MIT License
+CC0 1.0 Universal
+SPDX-License-Identifier: CC0-1.0
 
-Copyright (c) 2026 O002 project contributors
+The original course code (the companion programs in source/code/, the tests and
+the scripts) was produced by AI: OpenAI Codex (GPT-5.6 Sol at reasoning effort
+ultra). It has no human author and, in our understanding, is not protected by
+copyright; where any right exists nonetheless, it is dedicated to the public
+domain under CC0 1.0 Universal. This covers every version of this code in this
+repository and its releases, including versions that name the MIT License.
 
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
+Legal code: https://creativecommons.org/publicdomain/zero/1.0/legalcode
 
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
-
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-SOFTWARE.
-
+The web-reader runtime files keep their own licences; see RUNTIME-LICENSES.md.

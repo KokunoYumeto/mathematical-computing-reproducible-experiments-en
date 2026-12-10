@@ -2,8 +2,8 @@
 
 The inherited standalone HTML-reader toolchain uses **Quarto 1.9.37**. Quarto
 copies the following runtime components into `site_libs/`. They are not
-original O002 work and are not covered by the book text's CC BY-SA 4.0 license
-or the MIT grant for original O002 example code. The final English build must
+original O002 work and are not covered by the CC0 dedication of the book text
+and the original O002 example code. The final English build must
 verify the actual bundled inventory; this source inventory alone is not a
 claim that the English reader has passed its build checks.
 

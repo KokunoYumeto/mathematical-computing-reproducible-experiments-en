@@ -6,12 +6,12 @@
       "media_type": "text/x-python; charset=utf-8",
       "provenance": "original O002 project code",
       "rights": {
-        "license": "MIT",
+        "license": "CC0-1.0",
         "license_file": "LICENSE-CODE.md",
         "third_party_material": false
       },
       "role": "transformation and manifest code",
-      "sha256": "af5af70a48ec7417a539f7cdf3bd2ef469b91658737dd395f2e6632def936550"
+      "sha256": "0d4ca5f594f02a16e02e982a584f5deec7c415f1a3b40e1501ece71d4546c41a"
     },
     "configuration": {
       "bytes": 213,
@@ -191,7 +191,7 @@
     "stdlib_only": true
   },
   "lineage": {
-    "code": "af5af70a48ec7417a539f7cdf3bd2ef469b91658737dd395f2e6632def936550",
+    "code": "0d4ca5f594f02a16e02e982a584f5deec7c415f1a3b40e1501ece71d4546c41a",
     "configuration": "bdb8cb3ab2fb2c4df71c6a1c22e93332805c875d464fe6118c613da87cf6790d",
     "input": "d95ff18983b68267aa92bf0b55c6b9985faaac992427e25e64dd635db5462b18",
     "output": "6302c34f7980aabf42a2f9bb1382207b3a5723c02670a691b4b8026d47bbac2f",

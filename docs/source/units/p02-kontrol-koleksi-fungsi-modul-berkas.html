@@ -766,7 +766,7 @@ Listing&nbsp;3.13
 </section>
 <section id="sec-o002-p02-artifact" class="level2" data-number="3.10">
 <h2 data-number="3.10" class="anchored" data-anchor-id="sec-o002-p02-artifact"><span class="header-section-number">3.10</span> Deterministic companion artifacts</h2>
-<p>The original MIT-licensed companion code is located in <code>source/code/primer02_control_files.py</code>. From the project root, run:</p>
+<p>The original companion code is located in <code>source/code/primer02_control_files.py</code>. From the project root, run:</p>
 <pre class="text"><code>python source/code/primer02_control_files.py --output-dir output/primer02-demo</code></pre>
 <p>The command creates <code>values.txt</code>, <code>measurements.csv</code>, <code>summary.json</code>, and <code>manifest.json</code>. All outputs use UTF-8, LF, a fixed field order, and canonical JSON serialization. The manifest records the relative paths, byte sizes, and SHA-256 hashes of the three data artifacts. It uses no network, current time, user folder, or random numbers.</p>
 <p>Run the companion tests with:</p>

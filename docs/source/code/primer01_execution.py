@@ -1,6 +1,6 @@
 """Execution companion for Primer P01.
 
-Original O002 project code, released under the MIT license; see
+Original O002 project code, dedicated to the public domain under CC0 1.0; see
 ``LICENSE-CODE.md``. This module deliberately uses only the Python standard
 library so that the first experiment runs in a clean local environment.
 """
