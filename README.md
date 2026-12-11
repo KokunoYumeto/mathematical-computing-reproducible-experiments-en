@@ -7,8 +7,8 @@ formulating questions, running experiments, testing programs and recording what 
 prerequisite is precalculus.
 
 [Read online](https://kokunoyumeto.github.io/mathematical-computing-reproducible-experiments-en/) ·
-[PDF](https://github.com/KokunoYumeto/mathematical-computing-reproducible-experiments-en/releases/download/v2026.08.31.en1/00-b80-en.pdf) ·
-[EPUB](https://github.com/KokunoYumeto/mathematical-computing-reproducible-experiments-en/releases/download/v2026.08.31.en1/03-b80-en.epub)
+[PDF](https://github.com/KokunoYumeto/mathematical-computing-reproducible-experiments-en/releases/download/v2026.12.11.en1/00-b80-en.pdf) ·
+[EPUB](https://github.com/KokunoYumeto/mathematical-computing-reproducible-experiments-en/releases/download/v2026.12.11.en1/03-b80-en.epub)
 
 ## How it was made
 
@@ -28,9 +28,10 @@ HTML reader provides MathML and accessible descriptions. Errors may remain.
 
 ## Contents
 
-- [Release v2026.08.31.en1](https://github.com/KokunoYumeto/mathematical-computing-reproducible-experiments-en/releases/tag/v2026.08.31.en1):
-  the format edition (PDF of 133 pages, cumulative LaTeX, source and rebuild scripts, EPUB) and the first English
-  release files (PDF, EPUB, editable source, offline reader, stable-ID catalogue, manifest, checksums).
+- [Release v2026.12.11.en1](https://github.com/KokunoYumeto/mathematical-computing-reproducible-experiments-en/releases/tag/v2026.12.11.en1):
+  the format edition (PDF of 133 pages, cumulative LaTeX, source and rebuild scripts, EPUB) and the English
+  release files (PDF, EPUB, editable source, offline reader, stable-ID catalogue, manifest, checksums). Earlier
+  releases stay available on the [releases page](https://github.com/KokunoYumeto/mathematical-computing-reproducible-experiments-en/releases).
 - `docs/`: the published reader (HTML, PDF, EPUB), the Quarto course source (`docs/source/`: units, code, data,
   notebooks), tests, the Python and Sage environment, the stable-ID catalogue (`docs/backend/catalog.json`), the
   [English glossary](docs/GLOSSARY_EN.md) and the check records.
