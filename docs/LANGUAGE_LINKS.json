@@ -11,7 +11,6 @@
       "reader_url": "https://kokunoyumeto.github.io/mathematical-computing-reproducible-experiments-en/",
       "source_url": "https://github.com/KokunoYumeto/mathematical-computing-reproducible-experiments-en",
       "release_url": "https://github.com/KokunoYumeto/mathematical-computing-reproducible-experiments-en/releases/tag/v2026.08.31.en1",
-      "doi": "10.5281/zenodo.22210474",
       "registry_path": "backend/catalog.json"
     },
     {
@@ -20,7 +19,7 @@
       "status": "completed_source_edition_unchanged",
       "reader_url": "https://kokunoyumeto.github.io/mathematical-computing-reproducible-experiments-id/",
       "source_url": "https://github.com/KokunoYumeto/mathematical-computing-reproducible-experiments-id",
-      "doi": "10.5281/zenodo.22053905"
+      "release_url": "https://github.com/KokunoYumeto/mathematical-computing-reproducible-experiments-id/releases/tag/v2026.08.22.1"
     }
   ]
 }

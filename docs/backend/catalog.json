@@ -255,21 +255,21 @@
       "state": "current"
     },
     {
-      "bytes": 760535,
+      "bytes": 934805,
       "id": "art-o002-reader-pdf",
       "kind": "reader_pdf",
       "path": "output/Mathematical-Computing-and-Reproducible-Experiments.pdf",
       "producer": "pipeline-o002-build",
-      "sha256": "8443783ad1edd55ba903dfad405ddc1479923c5d4664bd92993907f0b6a00613",
+      "sha256": "2716604d460720102237233dc9cde33fd18b73be925091f6ea4386f6a773de52",
       "state": "current"
     },
     {
-      "bytes": 295187,
+      "bytes": 295178,
       "id": "art-o002-reader-epub",
       "kind": "reader_epub",
       "path": "output/Mathematical-Computing-and-Reproducible-Experiments.epub",
       "producer": "pipeline-o002-build",
-      "sha256": "73fd514991c6c8bdc12ce67418314bcd75c8d9c4ce4f739b1a5abd1b93bda2cf",
+      "sha256": "9373905a1456cf56a1bd5d57f66a18ae7eaf798b9ec880a070ae25c4e6f144e3",
       "state": "current"
     },
     {
