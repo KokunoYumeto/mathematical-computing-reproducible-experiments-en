@@ -255,12 +255,12 @@
       "state": "current"
     },
     {
-      "bytes": 781553,
+      "bytes": 799007,
       "id": "art-o002-reader-pdf",
       "kind": "reader_pdf",
       "path": "output/Mathematical-Computing-and-Reproducible-Experiments.pdf",
       "producer": "pipeline-o002-build",
-      "sha256": "8a6f6d9126fdb24e609a6a839f03a4bc35ba1a1a3e0187d05ff06e68e12faef6",
+      "sha256": "644b64b794ce13bc1366f8374e6a4f72b66d0b8abef1037a51055037e1fbac89",
       "state": "current"
     },
     {
