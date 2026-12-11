@@ -150,12 +150,12 @@
       "state": "current"
     },
     {
-      "bytes": 7164,
+      "bytes": 7168,
       "id": "art-o002-u09-results",
       "kind": "result_json",
       "path": "output/unit09-results.json",
       "producer": "cmp-o002-u09-code",
-      "sha256": "bcb5709a85af1dd6620a6613e2d80b78f8c43f4184858dd4143a4e63562dcbb9",
+      "sha256": "ee9ca20a62ab85f4108d0c8514d6da93c801ebfceebd881d7962921d240c65f2",
       "state": "current"
     },
     {
