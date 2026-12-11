@@ -46,7 +46,7 @@
       "state": "current"
     },
     {
-      "bytes": 4086,
+      "bytes": 4085,
       "id": "art-o002-p01-notebook",
       "kind": "notebook",
       "path": "source/notebooks/o002-p01-clean-kernel.ipynb",
@@ -173,7 +173,7 @@
       "kind": "result_json",
       "path": "output/unit12-results.json",
       "producer": "cmp-o002-u12-code",
-      "sha256": "08f5a57ae8959ec47fe0a636fa81dad371830d863d881231de15eb8d30d354a0",
+      "sha256": "57ef35257e933f70f24f700e2fee2b3a798e5259593ea37f7871926b78867b1c",
       "state": "current"
     },
     {
@@ -255,16 +255,16 @@
       "state": "current"
     },
     {
-      "bytes": 774069,
+      "bytes": 760535,
       "id": "art-o002-reader-pdf",
       "kind": "reader_pdf",
       "path": "output/Mathematical-Computing-and-Reproducible-Experiments.pdf",
       "producer": "pipeline-o002-build",
-      "sha256": "7256418d82283d6a5789619c9b633b506f0a3355e164b23e7d00a9f6d5f3a1fd",
+      "sha256": "8443783ad1edd55ba903dfad405ddc1479923c5d4664bd92993907f0b6a00613",
       "state": "current"
     },
     {
-      "bytes": 295164,
+      "bytes": 295187,
       "id": "art-o002-reader-epub",
       "kind": "reader_epub",
       "path": "output/Mathematical-Computing-and-Reproducible-Experiments.epub",
@@ -298,7 +298,7 @@
       "source": "src-o002-original"
     },
     {
-      "bytes": 4088,
+      "bytes": 4102,
       "id": "cmp-o002-p01-code",
       "kind": "software",
       "license": "CC0-1.0",
@@ -325,7 +325,7 @@
       "source": "src-o002-original"
     },
     {
-      "bytes": 7425,
+      "bytes": 7429,
       "id": "cmp-o002-p02-code",
       "kind": "software",
       "license": "CC0-1.0",
@@ -334,7 +334,7 @@
       "source": "src-o002-original"
     },
     {
-      "bytes": 24703,
+      "bytes": 24707,
       "id": "cmp-o002-p02-test",
       "kind": "test",
       "license": "CC0-1.0",
@@ -568,7 +568,7 @@
       "source": "src-o002-original"
     },
     {
-      "bytes": 16494,
+      "bytes": 16498,
       "id": "cmp-o002-u09-code",
       "kind": "software",
       "license": "CC0-1.0",
@@ -577,7 +577,7 @@
       "source": "src-o002-original"
     },
     {
-      "bytes": 8706,
+      "bytes": 8710,
       "id": "cmp-o002-u09-test",
       "kind": "test",
       "license": "CC0-1.0",

@@ -7,7 +7,7 @@
       "sha256": "4b3b9fe56974b4d67cf1a9300ba22925b80e81e020fa8430f5c6d8d7038a634d"
     },
     {
-      "bytes": 128,
+      "bytes": 127,
       "path": "LICENSES/README.md",
       "role": "license",
       "sha256": "910c5cfb4da429c6e1374ec28b3d397559cd027f0fc40b9422b56501d1fd03b9"
